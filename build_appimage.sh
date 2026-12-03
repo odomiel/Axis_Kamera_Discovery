@@ -34,7 +34,7 @@ TK_VER=9.0.4
 PY_VER=3.14.10
 PY_XY=3.14
 FFI_VER=3.8.2
-SSL_VER=3.5.9
+SSL_VER=3.5.10
 
 # SHA-256 der Toolchain-Tarballs (Audit-Befund 6: Lieferkette). Bei JEDEM Versions-
 # wechsel oben MITZIEHEN -- sonst bricht der Build mit "Pruefsumme stimmt nicht" ab
@@ -46,7 +46,7 @@ SHA_TCL=d0aed49230bc02a65c1e0229e65f34590a4b037ec40d546f32573b467f7551ea
 SHA_TK=d7a146d2917eb8b5cc95276dbf0e3d03c7464d2b19c1675357857c989301dbb4
 SHA_PY=9e4996c19ae5a3df31f10c37723661f71d3455d73bd005f79df7098e5cc13192
 SHA_FFI=a699fda2b090c4b46cb79cf60c4dacfce480eb05742c0de66acf3af174a47f92
-SHA_SSL=603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a
+SHA_SSL=809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03
 
 # Statische Bau-/Konsistenz-Tests VOR dem (8-10 min teuren) Kompilieren -- eine
 # gebrochene Invariante (Version, Lizenz-/Dep-Doku, Spiegel-Hygiene, Tcl/Tk nicht

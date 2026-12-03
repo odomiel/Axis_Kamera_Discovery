@@ -445,6 +445,7 @@ axis_IP_Utility/
 
 | Version | Änderungen |
 |---|---|
+| 26.12.03 | **Abhängigkeiten aktualisiert:** gebündeltes **OpenSSL 3.5.9 → 3.5.10** (Sicherheits-/Fehlerbehebungs-Patch derselben LTS-Reihe; SHA-256 im Bauskript gegen openssl.org geprüft) und **wcwidth 0.9.4 → 0.9.6**. Rein unter der Haube, keine Verhaltensänderung am Programm |
 | 26.11.28 | **Abhängigkeit aktualisiert:** gebündeltes **libffi 3.8.1 → 3.8.2** (Fehlerbehebung innerhalb derselben Reihe; SHA-256-Prüfsumme im Bauskript mitgezogen). Rein unter der Haube, keine Verhaltensänderung am Programm |
 | 26.11.23b2 | Das **Hamburger-Symbol (☰)** wird jetzt selbst gezeichnet – drei exakt gleich lange und gleich breite Striche – statt des Schrift-Glyphs, dessen Striche je nach Schriftart ungleich wirkten. Die Strichfarbe folgt dem Hell/Dunkel-Thema |
 | 26.11.23b1 | **Werkzeugleiste: Hamburger-Menü statt Umbruch.** Reicht die Breite nicht für die Aktions-Schaltflächen (Exportieren, Kamera Einstellungen, Einstellungen), werden sie jetzt zu einem **Hamburger-Menü (☰)** am rechten Rand zusammengefasst, statt in eine zweite Zeile zu rutschen. Der rote **Hinweis** wandert wie bisher in die zweite Zeile, wenn der Platz in der ersten nicht reicht. Bei ausreichender Breite bleibt alles wie gewohnt in einer Zeile |
