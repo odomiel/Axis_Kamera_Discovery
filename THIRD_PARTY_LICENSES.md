@@ -20,12 +20,12 @@ Programmpaketen ausgeliefert.
 
 | Komponente | Version | Lizenz |
 |---|---|---|
-| CPython | 3.14.10 | PSF License Agreement |
-| Tcl | 9.0.4 | Tcl/Tk License (BSD-artig) |
-| Tk | 9.0.4 | Tcl/Tk License (BSD-artig) |
-| libffi | 3.8.2 | libffi License (MIT-artig) |
+| CPython | 3.14.11 | PSF License Agreement |
+| Tcl | 9.0.5 | Tcl/Tk License (BSD-artig) |
+| Tk | 9.0.5 | Tcl/Tk License (BSD-artig) |
+| libffi | 3.8.3 | libffi License (MIT-artig) |
 | OpenSSL | 3.5.10 | Apache License 2.0 |
-| zeroconf | 0.154.0 | **LGPL-2.1-or-later** |
+| zeroconf | 0.154.1 | **LGPL-2.1-or-later** |
 | ifaddr | 0.2.0 | MIT |
 | prettytable | 3.19.0 | BSD-3-Clause |
 | wcwidth | 0.9.6 | MIT |
@@ -52,7 +52,7 @@ Programmpaketen ausgeliefert.
 
 ---
 
-## CPython 3.14.10
+## CPython 3.14.11
 
 Copyright © 2001-2024 Python Software Foundation. Alle Rechte vorbehalten.
 
@@ -62,7 +62,7 @@ Vollständiger Text: https://docs.python.org/3/license.html
 
 ---
 
-## Tcl 9.0.4 und Tk 9.0.4
+## Tcl 9.0.5 und Tk 9.0.5
 
 This software is copyrighted by the Regents of the University of
 California, Sun Microsystems, Inc., Scriptics Corporation, ActiveState
@@ -95,7 +95,7 @@ MODIFICATIONS.
 
 ---
 
-## libffi 3.8.2
+## libffi 3.8.3
 
 libffi - Copyright (c) 1996-2024  Anthony Green, Red Hat, Inc and others.
 See source files for details.

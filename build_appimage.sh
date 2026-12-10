@@ -29,11 +29,11 @@ for arg in "$@"; do
     esac
 done
 
-TCL_VER=9.0.4
-TK_VER=9.0.4
-PY_VER=3.14.10
+TCL_VER=9.0.5
+TK_VER=9.0.5
+PY_VER=3.14.11
 PY_XY=3.14
-FFI_VER=3.8.2
+FFI_VER=3.8.3
 SSL_VER=3.5.10
 
 # SHA-256 der Toolchain-Tarballs (Audit-Befund 6: Lieferkette). Bei JEDEM Versions-
@@ -42,10 +42,10 @@ SSL_VER=3.5.10
 # geprueft (openssl.org bzw. python.org-SPDX); Tcl/Tk/libffi gegen den sauberen
 # HTTPS-Erstbezug. Neuen Hash notfalls aus der Fehlermeldung des Builds uebernehmen,
 # nachdem die Quelle unabhaengig verifiziert wurde.
-SHA_TCL=d0aed49230bc02a65c1e0229e65f34590a4b037ec40d546f32573b467f7551ea
-SHA_TK=d7a146d2917eb8b5cc95276dbf0e3d03c7464d2b19c1675357857c989301dbb4
-SHA_PY=9e4996c19ae5a3df31f10c37723661f71d3455d73bd005f79df7098e5cc13192
-SHA_FFI=a699fda2b090c4b46cb79cf60c4dacfce480eb05742c0de66acf3af174a47f92
+SHA_TCL=30976086a2aa577dca715736085d089ba32b4171f4fdac1798e115cf1b4e678d
+SHA_TK=89034276e316d4b0df9c94f3e7437e574d574751fc74880fc8bf0fffed69c629
+SHA_PY=f5ef0f2eee3292c1f4bc08318f5325fa1fbb050d1f1182ec44f261492281a1c4
+SHA_FFI=ec4eced49619165c5a18a66b00a0a501250e74eb1b0e7b6547c8beabf95a98e2
 SHA_SSL=809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03
 
 # Statische Bau-/Konsistenz-Tests VOR dem (8-10 min teuren) Kompilieren -- eine
