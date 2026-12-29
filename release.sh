@@ -350,8 +350,8 @@ print((when - dt.datetime.now(dt.timezone.utc)).days)')"
     [ "$code" = "200" ] || die "Tag ${TAG} ist nach ~120s nicht auf GitHub (${slug}) - Mirror/Token pruefen."
     info "Tag ${TAG} ist auf GitHub sichtbar."
 
-    # c) Release anlegen (prerelease bei bN-Suffix); falls vorhanden -> id holen
-    local pre="false"; case "$VERSION" in *b[0-9]*) pre="true" ;; esac
+    # c) Release anlegen (immer vollwertig, auch bei bN-Suffix); falls vorhanden -> id holen
+    local pre="false"
     local body resp gid
     body="$(TAG="$TAG" VER="$VERSION" NOTES="$NOTES" PRE="$pre" python3 -c '
 import json, os
