@@ -1,5 +1,7 @@
 # Axis_Kamera_Discovery
 
+> English version: [README.en.md](README.en.md)
+
 Findet **Axis-Netzwerkkameras** im lokalen Netz per Zeroconf/mDNS
 (`_axis-video._tcp.local.`) und zeigt sie mit folgenden Spalten an:
 
@@ -445,6 +447,7 @@ axis_IP_Utility/
 
 | Version | Änderungen |
 |---|---|
+| 26.12.29b1 | **Englische README** (`README.en.md`) hinzugefügt – vollständige englische Übersetzung der Dokumentation inkl. Changelog, mit Querverweis in der deutschen README |
 | 26.12.29 | **Rebuild mit aktualisierter Toolchain:** Das AppImage bündelt jetzt tatsächlich die gepinnten Updates **Python 3.14.11**, **Tcl/Tk 9.0.5**, **OpenSSL 3.5.10**, **libffi 3.8.3** sowie **zeroconf 0.154.1** und **wcwidth 0.9.6** (in den Pre-Build-Checks 26.12.03/26.12.10 vorbereitet). Rein unter der Haube, keine Verhaltensänderung am Programm |
 | 26.12.10 | **Abhängigkeiten aktualisiert:** gebündeltes **Python 3.14.10 → 3.14.11**, **Tcl/Tk 9.0.4 → 9.0.5**, **libffi 3.8.2 → 3.8.3** (jeweils Patch-Release derselben Reihe; SHA-256 im Bauskript mitgezogen) und **zeroconf 0.154.0 → 0.154.1**. Rein unter der Haube, keine Verhaltensänderung am Programm |
 | 26.12.03 | **Abhängigkeiten aktualisiert:** gebündeltes **OpenSSL 3.5.9 → 3.5.10** (Sicherheits-/Fehlerbehebungs-Patch derselben LTS-Reihe; SHA-256 im Bauskript gegen openssl.org geprüft) und **wcwidth 0.9.4 → 0.9.6**. Rein unter der Haube, keine Verhaltensänderung am Programm |
