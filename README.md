@@ -447,6 +447,7 @@ axis_IP_Utility/
 
 | Version | Änderungen |
 |---|---|
+| 26.12.29b2 | **Englische README wird mit ausgeliefert:** `README.en.md` liegt jetzt auch im AppImage (`build_appimage.sh`) und in den Windows-Exes (PyInstaller-Spec) neben der deutschen `README.md` |
 | 26.12.29b1 | **Englische README** (`README.en.md`) hinzugefügt – vollständige englische Übersetzung der Dokumentation inkl. Changelog, mit Querverweis in der deutschen README |
 | 26.12.29 | **Rebuild mit aktualisierter Toolchain:** Das AppImage bündelt jetzt tatsächlich die gepinnten Updates **Python 3.14.11**, **Tcl/Tk 9.0.5**, **OpenSSL 3.5.10**, **libffi 3.8.3** sowie **zeroconf 0.154.1** und **wcwidth 0.9.6** (in den Pre-Build-Checks 26.12.03/26.12.10 vorbereitet). Rein unter der Haube, keine Verhaltensänderung am Programm |
 | 26.12.10 | **Abhängigkeiten aktualisiert:** gebündeltes **Python 3.14.10 → 3.14.11**, **Tcl/Tk 9.0.4 → 9.0.5**, **libffi 3.8.2 → 3.8.3** (jeweils Patch-Release derselben Reihe; SHA-256 im Bauskript mitgezogen) und **zeroconf 0.154.0 → 0.154.1**. Rein unter der Haube, keine Verhaltensänderung am Programm |
