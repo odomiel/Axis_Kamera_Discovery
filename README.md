@@ -1,8 +1,46 @@
-# Axis_Kamera_Discovery
+<p align="center">
+  <img src="appimage/Axis_Kamera_Discovery/Axis_Kamera_Discovery.png" alt="Axis_Kamera_Discovery Icon" width="96">
+</p>
 
-> English version: [README.en.md](README.en.md)
+<h1 align="center">Axis_Kamera_Discovery</h1>
 
-Findet **Axis-Netzwerkkameras** im lokalen Netz per Zeroconf/mDNS
+<p align="center">
+  <b>Findet Axis-Netzwerkkameras im LAN per Zeroconf/mDNS und konfiguriert sie über die VAPIX-API.</b><br>
+  Tkinter-GUI + CLI – als standalone AppImage (gebündeltes Python 3.14 + Tcl/Tk 9) und Windows-EXE.
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/odomiel/Axis_Kamera_Discovery" alt="Lizenz: GPL-3.0-or-later"></a>
+  <a href="https://github.com/odomiel/Axis_Kamera_Discovery/releases"><img src="https://img.shields.io/github/v/release/odomiel/Axis_Kamera_Discovery" alt="Aktuelles Release"></a>
+  <a href="https://github.com/odomiel/Axis_Kamera_Discovery/releases"><img src="https://img.shields.io/badge/platform-Linux%20x86__64%20%7C%20Windows%2011-lightgrey" alt="Plattformen"></a>
+  <img src="https://img.shields.io/badge/python-3.14-blue" alt="Python 3.14">
+  <img src="https://img.shields.io/badge/Tcl%2FTk-9.0-blue" alt="Tcl/Tk 9">
+</p>
+
+<p align="center">
+  <a href="README.en.md">English version</a>
+</p>
+
+---
+
+## Inhaltsverzeichnis
+
+- [Über das Projekt](#über-das-projekt)
+- [Funktionen](#funktionen)
+- [Voraussetzungen](#voraussetzungen)
+- [Schnellstart](#schnellstart)
+- [GUI](#gui)
+- [CLI](#cli)
+- [Versionsschema](#versionsschema)
+- [Projektstruktur](#projektstruktur)
+- [Changelog](#changelog)
+- [Lizenz](#lizenz)
+
+---
+
+## Über das Projekt
+
+Axis_Kamera_Discovery findet **Axis-Netzwerkkameras** im lokalen Netz per Zeroconf/mDNS
 (`_axis-video._tcp.local.`) und zeigt sie mit folgenden Spalten an:
 
 | Spalte | Inhalt |
@@ -65,14 +103,22 @@ Python 3.14 inklusive **Tcl/Tk 9** sowie alle Abhängigkeiten mitbringt und dami
 
 ---
 
-## Schnellstart (AppImage)
+## Schnellstart
+
+### AppImage (Linux)
 
 ```bash
-# Bauen (Tcl/Tk 9 + Python 3.14 aus Quellcode)
-./build_appimage.sh
+# Herunterladen unter https://github.com/odomiel/Axis_Kamera_Discovery/releases
+chmod +x Axis_Kamera_Discovery-*-x86_64.AppImage
+./Axis_Kamera_Discovery-*-x86_64.AppImage          # GUI
+./Axis_Kamera_Discovery-*-x86_64.AppImage --version # CLI
+```
 
-# GUI starten (oder im Dateimanager doppelklicken)
-./Axis_Kamera_Discovery-x86_64.AppImage
+Selbst bauen (Tcl/Tk 9 + Python 3.14 aus Quellcode):
+
+```bash
+./build_appimage.sh
+./dist/Axis_Kamera_Discovery-x86_64.AppImage        # GUI (Symlink auf aktuelle Version)
 ```
 
 Beim Build entstehen – alle Artefakte liegen im Ordner `dist/`:
@@ -81,13 +127,11 @@ Beim Build entstehen – alle Artefakte liegen im Ordner `dist/`:
 - `dist/Axis_Kamera_Discovery-<version>-x86_64.AppImage.zsync` – Delta-Update-Datei (GearLever/AppImageUpdate)
 - `dist/Axis_Kamera_Discovery-x86_64.AppImage` – Symlink auf die aktuelle Version
 
-Starten also z. B. mit `./dist/Axis_Kamera_Discovery-x86_64.AppImage`.
-
 ### Windows (.exe)
 
 Für Windows 11 gibt es eine **funktionsgleiche** Variante (zwei One-File-Exes:
-GUI + CLI), gebaut mit PyInstaller. Anleitung und CI-Workflow:
-siehe [`BUILD_WINDOWS.md`](BUILD_WINDOWS.md).
+GUI + CLI) im [Release-Bereich](https://github.com/odomiel/Axis_Kamera_Discovery/releases),
+gebaut mit PyInstaller. Anleitung und CI-Workflow: siehe [`BUILD_WINDOWS.md`](BUILD_WINDOWS.md).
 
 ---
 
@@ -96,7 +140,7 @@ siehe [`BUILD_WINDOWS.md`](BUILD_WINDOWS.md).
 Start ohne Argumente öffnet das Fenster:
 
 ```bash
-./Axis_Kamera_Discovery-x86_64.AppImage
+./dist/Axis_Kamera_Discovery-x86_64.AppImage
 # oder direkt aus dem Quellcode:
 python3 axis_kamera_discovery_gui.py
 ```
@@ -434,7 +478,8 @@ axis_IP_Utility/
 │   └── Axis_Kamera_Discovery.png        # Icon für das AppImage
 ├── THIRD_PARTY_LICENSES.md      # Lizenzen der gebündelten Komponenten
 ├── LICENSE                      # GPL-3.0 Lizenztext
-└── README.md
+├── README.md                    # Deutsche Dokumentation (diese Datei)
+└── README.en.md                 # Englische Dokumentation
 ```
 
 > Hinweis: `.tk9build/`, `*.AppImage` und `__pycache__/` sind per `.gitignore`
@@ -445,8 +490,12 @@ axis_IP_Utility/
 
 ## Changelog
 
+<details>
+<summary>Alle Versionen ein-/ausklappen</summary>
+
 | Version | Änderungen |
 |---|---|
+| 26.12.30 | **Dokumentation überarbeitet:** README (deutsch + englisch) im modernen GitHub-Stil – Header mit Icon und Badges, Inhaltsverzeichnis, einklappbarer Changelog; Inhalte unverändert |
 | 26.12.29b3 | **Release-Skript:** GitHub-Releases werden nicht mehr automatisch als Prerelease markiert, wenn die Version ein `bN`-Suffix hat – jedes Release ist vollwertig (`release.sh`) |
 | 26.12.29b2 | **Englische README wird mit ausgeliefert:** `README.en.md` liegt jetzt auch im AppImage (`build_appimage.sh`) und in den Windows-Exes (PyInstaller-Spec) neben der deutschen `README.md` |
 | 26.12.29b1 | **Englische README** (`README.en.md`) hinzugefügt – vollständige englische Übersetzung der Dokumentation inkl. Changelog, mit Querverweis in der deutschen README |
@@ -505,6 +554,8 @@ axis_IP_Utility/
 | 26.06.28b1 | Disclaimer-Hinweis in Toolbar hinzugefügt |
 | 26.06.28 | Fix: Einstellungen-Dropdown zeigt keine Artefakte mehr an (0,0) |
 | 26.06.21b29 | Windows-.exe vorbereiten (PyInstaller) |
+
+</details>
 
 ---
 
