@@ -25,7 +25,7 @@ with open("axis_kamera_discovery_cli.py", encoding="utf-8") as _f:
 # zur Laufzeit ueber sys._MEIPASS gefunden).
 datas = [
     ("README.md", "."),
-    ("README.en.md", "."),
+    ("README.de.md", "."),
     ("THIRD_PARTY_LICENSES.md", "."),
     ("LICENSE", "."),
     # Programm-Icon zur Laufzeit (Fenster/Taskleiste via iconbitmap/iconphoto) --

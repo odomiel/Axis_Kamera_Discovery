@@ -1,574 +1,557 @@
 <p align="center">
-  <img src="appimage/Axis_Kamera_Discovery/Axis_Kamera_Discovery.png" alt="Axis_Kamera_Discovery Icon" width="96">
+  <img src="appimage/Axis_Kamera_Discovery/Axis_Kamera_Discovery.png" alt="Axis_Kamera_Discovery icon" width="96">
 </p>
 
 <h1 align="center">Axis_Kamera_Discovery</h1>
 
 <p align="center">
-  <b>Findet Axis-Netzwerkkameras im LAN per Zeroconf/mDNS und konfiguriert sie über die VAPIX-API.</b><br>
-  Tkinter-GUI + CLI – als standalone AppImage (gebündeltes Python 3.14 + Tcl/Tk 9) und Windows-EXE.
+  <b>Finds Axis network cameras on the LAN via Zeroconf/mDNS and configures them via the VAPIX API.</b><br>
+  Tkinter GUI + CLI – as a standalone AppImage (bundled Python 3.14 + Tcl/Tk 9) and Windows EXE.
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/odomiel/Axis_Kamera_Discovery" alt="Lizenz: GPL-3.0-or-later"></a>
-  <a href="https://github.com/odomiel/Axis_Kamera_Discovery/releases"><img src="https://img.shields.io/github/v/release/odomiel/Axis_Kamera_Discovery" alt="Aktuelles Release"></a>
-  <a href="https://github.com/odomiel/Axis_Kamera_Discovery/releases"><img src="https://img.shields.io/badge/platform-Linux%20x86__64%20%7C%20Windows%2011-lightgrey" alt="Plattformen"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/odomiel/Axis_Kamera_Discovery" alt="License: GPL-3.0-or-later"></a>
+  <a href="https://github.com/odomiel/Axis_Kamera_Discovery/releases"><img src="https://img.shields.io/github/v/release/odomiel/Axis_Kamera_Discovery" alt="Latest release"></a>
+  <a href="https://github.com/odomiel/Axis_Kamera_Discovery/releases"><img src="https://img.shields.io/badge/platform-Linux%20x86__64%20%7C%20Windows%2011-lightgrey" alt="Platforms"></a>
   <img src="https://img.shields.io/badge/python-3.14-blue" alt="Python 3.14">
   <img src="https://img.shields.io/badge/Tcl%2FTk-9.0-blue" alt="Tcl/Tk 9">
 </p>
 
 <p align="center">
-  <a href="README.en.md">English version</a>
+  <a href="README.de.md">Deutsche Version</a>
 </p>
 
 ---
 
-## Inhaltsverzeichnis
+## Contents
 
-- [Über das Projekt](#über-das-projekt)
-- [Funktionen](#funktionen)
-- [Voraussetzungen](#voraussetzungen)
-- [Schnellstart](#schnellstart)
+- [About](#about)
+- [Features](#features)
+- [Requirements](#requirements)
+- [Quick start](#quick-start)
 - [GUI](#gui)
 - [CLI](#cli)
-- [Versionsschema](#versionsschema)
-- [Projektstruktur](#projektstruktur)
+- [Versioning scheme](#versioning-scheme)
+- [Project structure](#project-structure)
 - [Changelog](#changelog)
-- [Lizenz](#lizenz)
+- [License](#license)
 
 ---
 
-## Über das Projekt
+## About
 
-Axis_Kamera_Discovery findet **Axis-Netzwerkkameras** im lokalen Netz per Zeroconf/mDNS
-(`_axis-video._tcp.local.`) und zeigt sie mit folgenden Spalten an:
+Axis_Kamera_Discovery finds **Axis network cameras** on the local network via Zeroconf/mDNS
+(`_axis-video._tcp.local.`) and displays them with the following columns:
 
-| Spalte | Inhalt |
+| Column | Content |
 |---|---|
-| Name | Kameratyp/Modell (ohne Seriennummer) |
-| IP Adresse: Zeroconfig | Link-Local-/Zeroconf-Adresse (`169.254.x.x`) |
-| IP Adresse: Konfiguriert | konfigurierte (reguläre) IP-Adresse |
-| IPv6 Adresse | erkannte IPv6-Adresse(n) der Kamera (z. B. `fe80::…`) |
-| Port | HTTP-Port |
-| Hostname | mDNS-Hostname |
-| MAC-Adresse/Seriennummer | MAC bzw. Seriennummer |
+| Name | Camera type/model (without serial number) |
+| IP Address: Zeroconf | Link-local/zeroconf address (`169.254.x.x`) |
+| IP Address: Configured | Configured (regular) IP address |
+| IPv6 Address | Detected IPv6 address(es) of the camera (e.g. `fe80::…`) |
+| Port | HTTP port |
+| Hostname | mDNS hostname |
+| MAC Address/Serial Number | MAC or serial number |
 
-Das Projekt enthält zwei Oberflächen mit **identischem Funktionsumfang**:
+The project ships two interfaces with **identical functionality**:
 
-- **GUI** (`axis_kamera_discovery_gui.py`) – grafische Tkinter-Oberfläche
-- **CLI** (`axis_kamera_discovery_cli.py`) – Kommandozeilen-Werkzeug
+- **GUI** (`axis_kamera_discovery_gui.py`) – graphical Tkinter interface
+- **CLI** (`axis_kamera_discovery_cli.py`) – command-line tool
 
-Beide lassen sich als **eigenständiges AppImage** bündeln, das ein komplettes
-Python 3.14 inklusive **Tcl/Tk 9** sowie alle Abhängigkeiten mitbringt und damit
-**unabhängig von der System-Installation** läuft.
+Both can be bundled as a **standalone AppImage** that includes a complete
+Python 3.14 plus **Tcl/Tk 9** and all dependencies, so it runs
+**independently of the system installation**.
 
 ---
 
-## Funktionen
+## Features
 
-| Funktion | GUI | CLI |
+| Feature | GUI | CLI |
 |---|---|---|
-| Kamera-Suche per Zeroconf/mDNS | „Suchen"-Button | Standardaktion |
-| Kamera manuell über IP hinzufügen | „Suchen"-Button ▸ „Kamera manuell hinzufügen…" | – |
-| Such-Dauer einstellbar | Feld „Dauer (s)" | `--timeout/-t` |
-| Ergebnis-Tabelle anzeigen | immer | `--show/-s` |
-| Export als Texttabelle | Dialog (`.txt`) | `-o datei.txt` |
-| Export als CSV | Dialog (`.csv`) | `-o datei.csv` / `--format csv` |
-| Export (nur sichtbare Spalten) | immer (GUI: nur eingeblendete Spalten) | immer (CLI: alle Spalten) |
-| Wiederholte Suche (Auto-Refresh) | Checkbox + Intervall | `--watch/-w SEKUNDEN` |
-| Kamera-Weboberfläche im Browser öffnen | Doppelklick auf Zeile | `--open` |
-| Kamera-IP ändern (DHCP/fest, Mehrfachauswahl) | „Kamera Einstellungen" | `set-ip` / `set-dhcp` |
-| IPv6 einstellen (auto/fest/aus) & auslesen | „Kamera Einstellungen" | `set-ipv6` / `ipv6-show` |
-| Zeitzone setzen & auslesen (Time API, IANA; AXIS OS 13) | „Kamera Einstellungen" | `set-timezone` / `timezone-show` |
-| Benutzer/ONVIF-Benutzer anlegen oder Passwort ändern | „Kamera Einstellungen" | `user-add`/`user-passwd`/`onvif-add`/`onvif-passwd` |
-| Benutzer/ONVIF-Benutzer aus Text- oder verschlüsselter AES-ZIP-Datei importieren (Stapel) | „Kamera Einstellungen" | `user-import`/`onvif-import` |
-| Firmware-Update (Mehrfachauswahl) | „Kamera Einstellungen" | `firmware` |
-| ADM-Konfigurationsdatei anwenden | „Kamera Einstellungen" | `config` |
-| Konfiguration auslesen & als ADM-`.cfg` speichern | „Kamera Einstellungen" | `config-export` |
-| Geräte-Sicherung anlegen & einspielen (AXIS OS 11.8+, `.json`) | „Kamera Einstellungen" | `backup` / `backup-restore` |
-| Dark Mode (heller/dunkler Modus) | Einstellungen → Checkbox „Dark Mode" | – |
-| Sprache (Deutsch/Englisch) | Einstellungen → Radiobuttons | – |
-| Version anzeigen | im Fenstertitel | `--version/-v` |
+| Camera search via Zeroconf/mDNS | "Search" button | Default action |
+| Add camera manually by IP | "Search" button ▸ "Add camera manually…" | – |
+| Configurable search duration | "Duration (s)" field | `--timeout/-t` |
+| Show result table | always | `--show/-s` |
+| Export as text table | Dialog (`.txt`) | `-o file.txt` |
+| Export as CSV | Dialog (`.csv`) | `-o file.csv` / `--format csv` |
+| Export (visible columns only) | always (GUI: only visible columns) | always (CLI: all columns) |
+| Repeated search (auto-refresh) | Checkbox + interval | `--watch/-w SECONDS` |
+| Open camera web interface in browser | Double-click on row | `--open` |
+| Change camera IP (DHCP/static, multi-select) | "Camera Settings" | `set-ip` / `set-dhcp` |
+| Set IPv6 (auto/static/off) & read out | "Camera Settings" | `set-ipv6` / `ipv6-show` |
+| Set & read timezone (Time API, IANA; AXIS OS 13) | "Camera Settings" | `set-timezone` / `timezone-show` |
+| Create users/ONVIF users or change password | "Camera Settings" | `user-add`/`user-passwd`/`onvif-add`/`onvif-passwd` |
+| Import users/ONVIF users from text or encrypted AES-ZIP file (batch) | "Camera Settings" | `user-import`/`onvif-import` |
+| Firmware update (multi-select) | "Camera Settings" | `firmware` |
+| Apply ADM configuration file | "Camera Settings" | `config` |
+| Read configuration & save as ADM `.cfg` | "Camera Settings" | `config-export` |
+| Create & restore device backup (AXIS OS 11.8+, `.json`) | "Camera Settings" | `backup` / `backup-restore` |
+| Dark mode (light/dark mode) | Settings → "Dark Mode" checkbox | – |
+| Language (German/English) | Settings → radio buttons | – |
+| Show version | in window title | `--version/-v` |
 
 ---
 
-## Voraussetzungen
+## Requirements
 
-- **Nutzung des AppImage:** keine – nur Linux x86_64 (FUSE2 empfohlen).
-- **Direkt aus dem Quellcode:** Python 3 mit den Paketen `zeroconf` und
-  `prettytable` sowie Tkinter (`python3-tk`).
-- **AppImage selbst bauen:** C-Compiler (`gcc`/`make`), X11- und
-  Xft-/fontconfig-/freetype-Dev-Header sowie Internetzugang. Tcl 9, Tk 9 und
-  Python 3.14 werden aus dem Quellcode kompiliert (dauert einige Minuten).
+- **Using the AppImage:** none – Linux x86_64 only (FUSE2 recommended).
+- **Running directly from source:** Python 3 with the `zeroconf` and
+  `prettytable` packages plus Tkinter (`python3-tk`).
+- **Building the AppImage yourself:** C compiler (`gcc`/`make`), X11 and
+  Xft/fontconfig/freetype dev headers, and internet access. Tcl 9, Tk 9 and
+  Python 3.14 are compiled from source (takes a few minutes).
 
 ---
 
-## Schnellstart
+## Quick start
 
 ### AppImage (Linux)
 
 ```bash
-# Herunterladen unter https://github.com/odomiel/Axis_Kamera_Discovery/releases
+# Download from https://github.com/odomiel/Axis_Kamera_Discovery/releases
 chmod +x Axis_Kamera_Discovery-*-x86_64.AppImage
 ./Axis_Kamera_Discovery-*-x86_64.AppImage          # GUI
 ./Axis_Kamera_Discovery-*-x86_64.AppImage --version # CLI
 ```
 
-Selbst bauen (Tcl/Tk 9 + Python 3.14 aus Quellcode):
+Build it yourself (Tcl/Tk 9 + Python 3.14 from source):
 
 ```bash
 ./build_appimage.sh
-./dist/Axis_Kamera_Discovery-x86_64.AppImage        # GUI (Symlink auf aktuelle Version)
+./dist/Axis_Kamera_Discovery-x86_64.AppImage        # GUI (symlink to the current version)
 ```
 
-Beim Build entstehen – alle Artefakte liegen im Ordner `dist/`:
+The build produces – all artifacts land in the `dist/` folder:
 
-- `dist/Axis_Kamera_Discovery-<version>-x86_64.AppImage` – versioniertes Artefakt
-- `dist/Axis_Kamera_Discovery-<version>-x86_64.AppImage.zsync` – Delta-Update-Datei (GearLever/AppImageUpdate)
-- `dist/Axis_Kamera_Discovery-x86_64.AppImage` – Symlink auf die aktuelle Version
+- `dist/Axis_Kamera_Discovery-<version>-x86_64.AppImage` – versioned artifact
+- `dist/Axis_Kamera_Discovery-<version>-x86_64.AppImage.zsync` – delta update file (GearLever/AppImageUpdate)
+- `dist/Axis_Kamera_Discovery-x86_64.AppImage` – symlink to the current version
 
 ### Windows (.exe)
 
-Für Windows 11 gibt es eine **funktionsgleiche** Variante (zwei One-File-Exes:
-GUI + CLI) im [Release-Bereich](https://github.com/odomiel/Axis_Kamera_Discovery/releases),
-gebaut mit PyInstaller. Anleitung und CI-Workflow: siehe [`BUILD_WINDOWS.md`](BUILD_WINDOWS.md).
+For Windows 11 there is a **functionally identical** variant (two one-file exes:
+GUI + CLI) in the [release section](https://github.com/odomiel/Axis_Kamera_Discovery/releases),
+built with PyInstaller. Instructions and CI workflow: see [`BUILD_WINDOWS.md`](BUILD_WINDOWS.md).
 
 ---
 
 ## GUI
 
-Start ohne Argumente öffnet das Fenster:
+Starting without arguments opens the window:
 
 ```bash
 ./dist/Axis_Kamera_Discovery-x86_64.AppImage
-# oder direkt aus dem Quellcode:
+# or directly from source:
 python3 axis_kamera_discovery_gui.py
 ```
 
-Bedienung:
+Usage:
 
-- **Suchen** – startet die Suche im Hintergrund (Fenster bleibt bedienbar).
-  „Suchen" ist ein **Split-Button**: der direkt anliegende **Pfeil-Teil** öffnet
-  den Unterpunkt **„Kamera manuell hinzufügen…"**: fügt eine Kamera über ihre IP-Adresse hinzu (Name/Port/Hostname
-  optional), die die Suche nicht findet – etwa in einem anderen Subnetz oder wenn
-  mDNS blockiert ist. Der Eintrag landet als Zeile in der Tabelle (nutzbar für
-  „Kamera Einstellungen") und **bleibt auch nach einer erneuten Suche erhalten**;
-  wird dieselbe IP später per mDNS gefunden, ersetzt der Fund den manuellen Eintrag.
-- **Dauer (s)** – Suchdauer (1–60 s, Standard 10).
-- **Auto-Refresh** + **alle (s)** – wiederholt die Suche automatisch im
-  eingestellten Intervall (5–3600 s).
-- **Hinweis in Rot** – "Nutzung des Programms auf eigene Gefahr" (zwischen Auto-Refresh und Progressbar). Auto-Refresh-Status, Intervall und
-  Such-Dauer werden gespeichert (`settings.json`) und beim nächsten Start wieder
-  hergestellt; war Auto-Refresh aktiv, läuft die Suche automatisch weiter.
-- **Spaltenbreiten** passen sich nach jeder Suche automatisch an den breitesten
-  Inhalt (inkl. Überschrift) an.
-- **Klick auf eine Spaltenüberschrift** – sortiert die Tabelle nach dieser
-  Spalte; erneuter Klick kehrt die Richtung um (auf-/absteigend, Pfeil ▲/▼).
-  Port wird numerisch, IP-Adressen werden nach Oktetten sortiert.
-- **Doppelklick** auf eine Zeile – öffnet `http://<IP>` (Weboberfläche der
-  Kamera) im Browser.
-- **Exportieren…** – speichert die Ergebnisse als CSV oder Texttabelle
-  (Format folgt der gewählten Dateiendung). **Nur die aktuell eingeblendeten
-  Spalten werden exportiert** (über "Spalten…" einstellbar).
-- **Kamera Einstellungen** (Button links neben „Einstellungen") – ändert
-  Einstellungen an den in der Liste **markierten** Kameras (Mehrfachauswahl
-  möglich). Öffnet einen Dialog mit Zugangsdaten (Benutzer/Passwort,
-  Verbindung `auto`/`https`/`http`, optionaler Port, Timeout) und einem
-  „Verbindung testen"-Knopf (lesend, ohne Änderung). Der Dialog hat Reiter für
-  die einzelnen Aktionen:
-  - **IP-Adresse** ändern in drei Varianten: *Auf DHCP umstellen*,
-    *Feste IP ab Start-IP fortlaufend* (vergibt fortlaufende Adressen) oder
-    *Pro Kamera einzeln* (je Kamera ein eigenes IP-Feld). Vor dem Senden
-    werden Adressen, Subnetzmaske und Gateway geprüft (gültige IPv4, keine
-    Netz-/Broadcast-Adresse, zusammenhängende Maske, Gateway im selben Subnetz,
-    keine doppelt vergebene IP) – so landet keine Kamera durch einen Tippfehler
-    unerreichbar im Netz.
-  - **IPv6-Adresse** einstellen in drei Varianten: *Automatisch* (per
-    SLAAC/Router-Advertisement vergebene Adressen), *Feste IPv6-Adresse*
-    (manuelle Adresse mit Präfix, z. B. `2001:db8::10/64`, optional Gateway) oder
-    *IPv6 deaktivieren*. Der Knopf *Aktuelle IPv6-Konfiguration auslesen* zeigt –
-    rein lesend – den aktuellen Status und die vergebenen Adressen der markierten
-    Kamera(s) (über `param.cgi`, Gruppe `Network.IPv6`).
-  - **Zeitzone** – setzt die Zeitzone der markierten Kamera(s) über die **Time
-    API** (`POST time.cgi`, `setTimeZone`, ab AXIS OS 9.30) mit einem **IANA-Namen**
-    (z. B. `Europe/Berlin`). Das ersetzt den in **AXIS OS 13 entfernten**
-    `param.cgi`-Parameter `Time.POSIXTimeZone`; die Sommerzeit wird anhand des
-    IANA-Namens automatisch angewandt. Die Auswahlliste ist frei editierbar und mit
-    den Zonen der Python-`zoneinfo`-Datenbank vorbefüllt (mit kleinem Fallback);
-    *Von erster Kamera laden* holt – rein lesend – die aktuelle Zone und die vom
-    Gerät selbst unterstützten Zonen.
-  - **Benutzer** – regulären Axis-Benutzer *anlegen* (mit Rolle
-    Administrator/Operator/Viewer) oder *Passwort ändern*. Ist die Kamera noch
-    im **Auslieferungszustand**, hilft die Checkbox *Auslieferungszustand*: Sie
-    probiert für den Zugriff zuerst „ohne Anmeldung" (moderne werksneue Geräte)
-    und dann gängige **Standard-Zugangsdaten** (root/pass, root/root, …; ältere
-    Geräte wie die M7001 antworten auf root/pass). Der (Erst-)Benutzer wird in
-    diesem Fall als **Administrator** angelegt; im Ergebnis steht, welcher Zugang
-    funktioniert hat. Das gilt auch für *Passwort ändern* (z. B. das
-    Standard-Passwort von `root` ersetzen). Zur **Ersteinstellung** genügt für
-    **alle** Kameratypen derselbe Ablauf: Checkbox *Auslieferungszustand*
-    anhaken, *Benutzer anlegen* mit Benutzer `root` + Passwort. Das Tool wählt
-    automatisch den passenden Weg:
-    - **Moderne Kameras** (AXIS OS, kein Standardkonto): legt den Erstadmin
-      unauthentifiziert als Administrator an (intern `grp=root`, ohne `comment`,
-      wie von AXIS OS gefordert).
-    - **Ältere Kameras** (z. B. M7001, antworten auf `root/pass`): da `root`
-      bereits existiert, wird stattdessen automatisch dessen Passwort gesetzt.
+- **Search** – starts the search in the background (the window stays usable).
+  "Search" is a **split button**: the adjacent **arrow part** opens the sub-item
+  **"Add camera manually…"**: adds a camera by its IP address (name/port/hostname
+  optional) that the search does not find – e.g. in another subnet or when mDNS
+  is blocked. The entry appears as a row in the table (usable for
+  "Camera Settings") and **persists after a new search**; if the same IP is
+  found via mDNS later, the discovery replaces the manual entry.
+- **Duration (s)** – search duration (1–60 s, default 10).
+- **Auto-refresh** + **every (s)** – repeats the search automatically at the
+  configured interval (5–3600 s).
+- **Red notice** – "Use of this program is at your own risk" (between auto-refresh and progress bar). Auto-refresh status, interval and search duration are saved (`settings.json`) and
+  restored on the next start; if auto-refresh was active, the search continues automatically.
+- **Column widths** automatically adapt to the widest content (including the header) after each search.
+- **Click on a column header** – sorts the table by that column; clicking again reverses the direction (ascending/descending, arrow ▲/▼).
+  Port is sorted numerically, IP addresses by octet.
+- **Double-click** on a row – opens `http://<IP>` (the camera's web interface) in the browser.
+- **Export…** – saves the results as CSV or text table
+  (format follows the chosen file extension). **Only the currently visible
+  columns are exported** (configurable via "Columns…").
+- **Camera Settings** (button left of "Settings") – changes settings on the
+  cameras **selected** in the list (multi-select possible). Opens a dialog with
+  credentials (user/password, connection `auto`/`https`/`http`, optional port,
+  timeout) and a "Test connection" button (read-only, no changes). The dialog has tabs
+  for the individual actions:
+  - **IP address** – change in three variants: *Switch to DHCP*,
+    *Static IP starting from start IP, sequential* (assigns consecutive addresses) or
+    *Individually per camera* (each camera gets its own IP field). Before sending,
+    addresses, subnet mask and gateway are validated (valid IPv4, not network/broadcast
+    address, contiguous mask, gateway in the same subnet, no duplicate IPs) – so a
+    camera never ends up unreachable in the network due to a typo.
+  - **IPv6 address** – set in three variants: *Automatic* (addresses assigned via
+    SLAAC/router advertisement), *Static IPv6 address* (manual address with prefix,
+    e.g. `2001:db8::10/64`, optional gateway) or *Disable IPv6*. The button *Read current
+    IPv6 configuration* shows – read-only – the current status and assigned addresses
+    of the selected camera(s) (via `param.cgi`, group `Network.IPv6`).
+  - **Timezone** – sets the timezone of the selected camera(s) via the **Time API**
+    (`POST time.cgi`, `setTimeZone`, AXIS OS 9.30+) with an **IANA name**
+    (e.g. `Europe/Berlin`). This replaces the `param.cgi` parameter
+    `Time.POSIXTimeZone` **removed in AXIS OS 13**; daylight saving time is applied
+    automatically based on the IANA name. The dropdown is freely editable and
+    pre-filled with the zones from Python's `zoneinfo` database (with a small fallback);
+    *Load from first camera* – read-only – fetches the current zone and the zones
+    supported by the device itself.
+  - **Users** – *create* a regular Axis user (with role
+    Administrator/Operator/Viewer) or *change password*. If the camera is still
+    in its **factory state**, the *Factory state* checkbox helps: it first tries
+    "without authentication" (modern factory-fresh devices) and then common
+    **default credentials** (root/pass, root/root, …; older devices like the M7001
+    answer to root/pass). In this case the (initial) user is created as
+    **Administrator**; the result shows which access worked. This also applies to
+    *change password* (e.g. replacing the default `root` password). For **initial
+    setup**, the same procedure is sufficient for **all** camera types: tick
+    *Factory state*, *create user* with user `root` + password. The tool
+    automatically picks the right path:
+    - **Modern cameras** (AXIS OS, no default account): creates the initial admin
+      unauthenticated as administrator (internally `grp=root`, without `comment`,
+      as required by AXIS OS).
+    - **Older cameras** (e.g. M7001, answer to `root/pass`): since `root` already
+      exists, its password is set instead.
 
-    Über *Benutzerliste wählen und anlegen…* lassen sich außerdem **mehrere
-    Benutzer auf einmal aus einer Textdatei importieren**. Eine Zeile je
-    Benutzer: `Name,Passwort,Rolle` – die Rolle ist optional (Standard
-    `viewer`), gültig sind `administrator`/`operator`/`viewer`. Passwörter mit
-    Komma in `"…"` setzen, Zeilen mit `#` sind Kommentare. Die angehakte Option
-    *Auslieferungszustand* gilt auch für den Import (legt dann als Administrator
-    an). Jeder Benutzer wird auf allen markierten Kameras angelegt; das Ergebnis
-    wird je Kamera/Benutzer protokolliert.
-    Damit die Passwörter **nicht im Klartext** auf der Platte liegen müssen, kann
-    statt der `.txt`/`.csv` auch ein **passwortgeschütztes ZIP** (AES-256) gewählt
-    werden; das Archiv-Passwort wird dann abgefragt. Ein solches ZIP legt man
-    bequem von Hand an – Windows: **7-Zip** (Rechtsklick → *Hinzufügen…*, Format
-    *zip*, Verschlüsselung *AES-256*, Passwort setzen); Linux: `7z a -tzip -mem=AES256
-    -p benutzer.zip benutzer.txt` (Paket *p7zip*) oder ein Archivmanager mit
-    AES-ZIP. (Hinweis: die Kamera benötigt das Passwort zum Anlegen im Klartext –
-    das ist beim Anlegen technisch unvermeidbar; das ZIP verhindert lediglich die
-    dauerhafte Klartextdatei.)
-  - **ONVIF-Benutzer** – ONVIF-Benutzer *anlegen* (Stufe
-    Administrator/Operator/User) oder *Passwort ändern*. Auch hier ist über
-    *Benutzerliste wählen und anlegen…* ein **Stapel-Import aus einer Textdatei**
-    möglich (`Name,Passwort,Stufe`; Stufe optional, Standard `User`; gültig
+    Via *Choose user list and create…* you can also **import multiple users at once
+    from a text file**. One line per user: `Name,Password,Role` – the role is
+    optional (default `viewer`); valid values are `administrator`/`operator`/`viewer`.
+    Quote passwords containing commas in `"…"`; lines starting with `#` are comments.
+    The ticked *Factory state* option also applies to the import (then creates as
+    administrator). Each user is created on all selected cameras; the result is
+    logged per camera/user.
+    So that passwords do **not** have to be stored in plain text on disk, a
+    **password-protected ZIP** (AES-256) can be chosen instead of the `.txt`/`.csv`;
+    the archive password is then prompted. Such a ZIP is easy to create by hand –
+    Windows: **7-Zip** (right-click → *Add…*, format *zip*, encryption *AES-256*,
+    set password); Linux: `7z a -tzip -mem=AES256 -p users.zip users.txt` (package
+    *p7zip*) or a archive manager with AES-ZIP. (Note: the camera technically needs
+    the password in plain text to create the account – the ZIP only prevents a
+    permanent plain-text file.)
+  - **ONVIF users** – *create* an ONVIF user (level
+    Administrator/Operator/User) or *change password*. Here too, a **batch import
+    from a text file** is possible via *Choose user list and create…*
+    (`Name,Password,Level`; level optional, default `User`; valid:
     `Administrator`/`Operator`/`User`).
 
-  - **Firmware** – spielt eine Firmware-Datei (`.bin`) auf die markierten
-    Kameras (moderne JSON-API `firmwaremanagement.cgi`, mit Rückfall auf das
-    ältere `firmwareupgrade.cgi`). ⚠️ Die Firmware muss zum Kameramodell passen;
-    nur Kameras gleichen Modells gemeinsam auswählen. Der Vorgang dauert einige
-    Minuten, danach startet die Kamera neu. Optional „factory default".
+  - **Firmware** – uploads a firmware file (`.bin`) to the selected cameras
+    (modern JSON API `firmwaremanagement.cgi`, with fallback to the older
+    `firmwareupgrade.cgi`). ⚠️ The firmware must match the camera model; only
+    select cameras of the same model together. The process takes a few minutes,
+    after which the camera reboots. Optional "factory default".
 
-  - **Konfiguration** – wendet eine Konfigurationsdatei (`.cfg`) aus dem Axis
-    Device Manager an. Nach der Auswahl zeigt der Dialog Modell, Firmware und
-    Anzahl der enthaltenen Parameter/Profile (und ob eine **Bewegungserkennung
-    (VMD4)** enthalten ist). Die enthaltenen Parameter werden per `param.cgi`
-    gesetzt; per Häkchen lassen sich zusätzlich die **Stream-Profile** übernehmen
-    (einheitlich über `param.cgi`): gleichnamige vorhandene Profile werden
-    **überschrieben**, neue angelegt. Schreibgeschützte `Properties.*`-Parameter
-    werden dabei automatisch übersprungen (neuere Firmware wies sonst den gesamten
-    Batch ab). **Einzelne vom Gerät abgelehnte Parameter** (z. B. in neuerer Firmware
-    wie **AXIS OS 13** entfernte/obsolete Parameter wie `Time.POSIXTimeZone`) lassen
-    den Import nicht mehr scheitern: Wird der Sammel-Aufruf abgelehnt, werden die
-    Parameter **einzeln** angewendet, die gültigen übernommen und die abgelehnten
-    übersprungen und im Ergebnis genannt. Enthält die Datei eine **Bewegungserkennung
-    (VMD4)**, kann diese –
-    ebenfalls per Häkchen – über die VMD4-Steuer-API mit angewendet werden (die
-    VMD-Anwendung wird bei Bedarf zuvor gestartet). Die Datei sollte zum Modell
-    passen.
+  - **Configuration** – applies a configuration file (`.cfg`) from the Axis Device
+    Manager. After selection, the dialog shows model, firmware and the number of
+    contained parameters/profiles (and whether a **motion detection (VMD4)** is
+    included). The contained parameters are set via `param.cgi`; with a checkbox,
+    the **stream profiles** can additionally be applied (uniformly via `param.cgi`):
+    existing profiles with the same name are **overwritten**, new ones created.
+    Read-only `Properties.*` parameters are automatically skipped (newer firmware
+    otherwise rejected the whole batch). **Individual parameters rejected by the
+    device** (e.g. parameters removed/obsolete in newer firmware like **AXIS OS 13**,
+    such as `Time.POSIXTimeZone`) no longer make the import fail: if the batch call
+    is rejected, the parameters are applied **one by one**, valid ones are applied,
+    rejected ones skipped and listed in the result. If the file contains a
+    **motion detection (VMD4)**, it can – also via checkbox – be applied via the
+    VMD4 control API (the VMD application is started first if needed). The file
+    should match the model.
 
-    Im selben Reiter lässt sich umgekehrt die **Konfiguration einer Kamera
-    auslesen und als ADM-`.cfg` speichern**: „Aus Kamera auslesen und
-    speichern…" liest die komplette Parameterliste der **ersten markierten**
-    Kamera. Anschließend öffnet sich ein Auswahl-Dialog, in dem die zu
-    speichernden Parameter per Häkchen an-/abgewählt und über ein **Suchfeld**
-    gefiltert werden können („Alle/Keine (gefiltert)" wirkt auf die aktuell
-    angezeigten Treffer); optional werden die **Stream-Profile** und – falls auf
-    der Kamera vorhanden – die **Bewegungserkennung (VMD4)** mitgespeichert.
-    ⚠️ Ein vollständiger Export enthält auch geräte­spezifische bzw. nur lesbare
-    Werte (z. B. Seriennummer/MAC) – für die Übertragung auf **andere** Kameras
-    nur passende Parameter auswählen. Die erzeugte Datei ist wieder über
-    „Konfiguration" anwendbar.
+    In the same tab you can also **read out a camera's configuration and save it as
+    an ADM `.cfg`**: "Read from camera and save…" reads the complete parameter list
+    of the **first selected** camera. A selection dialog then opens in which the
+    parameters to save can be checked/unchecked and filtered via a **search field**
+    ("All/None (filtered)" applies to the currently shown matches); optionally the
+    **stream profiles** and – if present on the camera – the **motion detection
+    (VMD4)** are saved as well. ⚠️ A full export also contains device-specific or
+    read-only values (e.g. serial number/MAC) – when transferring to **other**
+    cameras, select only suitable parameters. The generated file can be applied
+    again via "Configuration".
 
-  - **Geräte-Sicherung** – legt eine **vollständige Geräte-Sicherung** an bzw.
-    spielt sie wieder ein (das JSON-Format aus AXIS OS „System > Wartung",
-    ab **AXIS OS 11.8**, über die Device-Configuration-API `/config/rest/$export`
-    bzw. `$import`). „Sicherung der **ersten** Kamera speichern…" liest die
-    komplette Konfiguration der ersten markierten Kamera und schreibt sie als
-    `.json`. „Sicherung einspielen" wählt eine `.json`-Datei und wendet sie auf
-    **alle** markierten Kameras an – wahlweise im Modus **Zusammenführen** (nur
-    gesicherte Werte überschreiben) oder **Zurücksetzen** (betroffene Bereiche auf
-    Standard, dann Sicherung). Anders als die ADM-`.cfg` (eine auswählbare
-    Parameter-Vorlage für den Rollout) ist eine Geräte-Sicherung ein
-    **geräte­spezifisches Voll­abbild** (u. a. IP, Hostname, Ereignisregeln, Zeit,
-    Benutzerverwaltung). ⚠️ **Passwörter sind aus Sicherheitsgründen nicht
-    enthalten** und werden nicht wiederhergestellt; auf mehrere Kameras angewandt
-    drohen IP-/Namenskonflikte, und die Kamera kann sich nach dem Einspielen selbst
-    neu starten.
+  - **Device backup** – creates a **complete device backup** or restores it (the
+    JSON format from AXIS OS "System > Maintenance", AXIS OS 11.8+, via the
+    Device Configuration API `/config/rest/$export` or `$import`). "Save backup of
+    the **first** camera…" reads the complete configuration of the first selected
+    camera and writes it as `.json`. "Restore backup" selects a `.json` file and
+    applies it to **all** selected cameras – either in **Merge** mode (only backed-up
+    values are overwritten) or **Reset** mode (affected areas are reset to default,
+    then the backup is applied). Unlike the ADM `.cfg` (a selectable parameter
+    template for rollout), a device backup is a **device-specific full image**
+    (including IP, hostname, event rules, time, user management). ⚠️ **Passwords
+    are not included** for security reasons and are not restored; applied to
+    multiple cameras, IP/name conflicts can occur, and the camera may reboot
+    itself after the restore.
 
-  Die Aufrufe laufen über die Axis-VAPIX-API bzw. den ONVIF-Dienst (HTTPS mit
-  selbstsignierten Zertifikaten wird unterstützt); das Ergebnis wird je Kamera
-  angezeigt.
-- **Einstellungen** (Menü-Button rechts neben „Exportieren") mit den Einträgen:
-  - **Spalten…** – öffnet einen Dialog mit einer Checkbox je Tabellenspalte;
-    abgewählte Spalten werden ausgeblendet. Die Auswahl wird in `settings.json`
-    gespeichert (mindestens eine Spalte bleibt sichtbar).
-  - **Dark Mode** – Checkbox; angehakt schaltet die Oberfläche auf den dunklen
-    Modus um, ohne Haken gilt der helle Modus. Die Oberfläche nutzt das moderne
-    **Sun-Valley-Design** (Windows-11-Look, Hell/Dunkel).
-  - **Sprache** – Radiobuttons für „Deutsch" und „Englisch"; die Auswahl wird
-    in `settings.json` gespeichert und beim nächsten Start wiederhergestellt. Die Einstellung bleibt über
-    Neustarts erhalten – sie wird in der gemeinsamen Einstellungsdatei
-    `~/.config/axis_kamera_discovery/settings.json` (bzw. `$XDG_CONFIG_HOME`) abgelegt,
-    in der auch künftige Einstellungen gespeichert werden. Übersetzt ist jetzt die
-    **gesamte** Oberfläche – neben dem Hauptfenster auch der Dialog „Kamera
-    Einstellungen" (alle Reiter, Meldungen und Statustexte) sowie der Parameter-
-    Auswahldialog des Konfigurations-Exports.
-  - **Info** – Programmname und Version
-  - **Hilfe** – zeigt diese README in einem Fenster
-  - **Lizenzen** – zeigt `THIRD_PARTY_LICENSES.md` (Lizenzen der gebündelten
-    Komponenten) in einem Fenster
+  The calls go through the Axis VAPIX API or the ONVIF service (HTTPS with
+  self-signed certificates is supported); the result is shown per camera.
+- **Settings** (menu button right of "Export") with the entries:
+  - **Columns…** – opens a dialog with a checkbox for each table column; unchecked
+    columns are hidden. The selection is saved in `settings.json` (at least one
+    column remains visible).
+  - **Dark Mode** – checkbox; when ticked, the interface switches to dark mode,
+    without the tick the light mode applies. The interface uses the modern
+    **Sun-Valley design** (Windows-11 look, light/dark).
+  - **Language** – radio buttons for "Deutsch" and "English"; the selection is
+    saved in `settings.json` and restored on the next start. The setting persists
+    across restarts – it is stored in the shared settings file
+    `~/.config/axis_kamera_discovery/settings.json` (or `$XDG_CONFIG_HOME`), where
+    future settings are stored as well. The **entire** interface is now translated –
+    besides the main window also the "Camera Settings" dialog (all tabs, messages
+    and status texts) as well as the parameter selection dialog of the configuration
+    export.
+  - **Info** – program name and version
+  - **Help** – shows this README in a window
+  - **Licenses** – shows `THIRD_PARTY_LICENSES.md` (licenses of the bundled
+    components) in a window
 
 ---
 
 ## CLI
 
-Über das AppImage wird das CLI mit dem Schlüsselwort `cli` **oder** einfach
-durch Angabe eines Flags aufgerufen:
+Via the AppImage, the CLI is invoked with the keyword `cli` **or** simply by
+passing a flag:
 
 ```bash
 ./Axis_Kamera_Discovery-x86_64.AppImage cli --help
-./Axis_Kamera_Discovery-x86_64.AppImage --show          # Flag genügt -> CLI
+./Axis_Kamera_Discovery-x86_64.AppImage --show          # a flag is enough -> CLI
 
-# Direkt aus dem Quellcode:
+# Directly from source:
 python3 axis_kamera_discovery_cli.py --help
 ```
 
-### Optionen
+### Options
 
-| Option | Beschreibung |
+| Option | Description |
 |---|---|
-| `-o, --output DATEI` | Ergebnisse in Datei exportieren |
-| `-f, --format {txt,csv}` | Exportformat erzwingen (sonst aus Dateiendung, Standard `txt`) |
-| `-t, --timeout SEKUNDEN` | Such-Dauer (Standard 10) |
-| `-w, --watch SEKUNDEN` | Suche im Intervall wiederholen (Abbruch mit `Ctrl+C`) |
-| `--open` | gefundene Kameras im Browser öffnen (je IP einmal) |
-| `-s, --show` | Ergebnis-Tabelle in der Konsole anzeigen |
-| `-v, --version` | Version anzeigen |
-| `-h, --help` | Hilfe anzeigen |
+| `-o, --output FILE` | Export results to file |
+| `-f, --format {txt,csv}` | Force export format (otherwise from file extension, default `txt`) |
+| `-t, --timeout SECONDS` | Search duration (default 10) |
+| `-w, --watch SECONDS` | Repeat search at interval (abort with `Ctrl+C`) |
+| `--open` | Open found cameras in the browser (once per IP) |
+| `-s, --show` | Show result table in the console |
+| `-v, --version` | Show version |
+| `-h, --help` | Show help |
 
-### Beispiele
+### Examples
 
 ```bash
-# Einmalige Suche, Tabelle in der Konsole
+# One-time search, table in the console
 python3 axis_kamera_discovery_cli.py --show
 
-# 15 Sekunden suchen und als CSV exportieren
-python3 axis_kamera_discovery_cli.py -t 15 -o kameras.csv
+# Search for 15 seconds and export as CSV
+python3 axis_kamera_discovery_cli.py -t 15 -o cameras.csv
 
-# Als Texttabelle exportieren (Format per Flag erzwungen)
-python3 axis_kamera_discovery_cli.py -o kameras.txt -f txt
+# Export as text table (format forced by flag)
+python3 axis_kamera_discovery_cli.py -o cameras.txt -f txt
 
-# Alle 30 Sekunden suchen und Ergebnis anzeigen
+# Search every 30 seconds and show result
 python3 axis_kamera_discovery_cli.py --watch 30 --show
 
-# Gefundene Kameras im Browser öffnen
+# Open found cameras in the browser
 python3 axis_kamera_discovery_cli.py --open
 
-# Über das AppImage
-./Axis_Kamera_Discovery-x86_64.AppImage cli -t 20 -o kameras.csv
+# Via the AppImage
+./Axis_Kamera_Discovery-x86_64.AppImage cli -t 20 -o cameras.csv
 ```
 
-### Kamera-Konfiguration (Unterbefehle)
+### Camera configuration (subcommands)
 
-Dieselben Aktionen wie im GUI-Dialog „Kamera Einstellungen" stehen als
-Unterbefehle bereit. Jeder nimmt **eine oder mehrere Ziel-IPs** und gemeinsame
-Verbindungsoptionen: `-u/--user` (Standard `root`), `-p/--password` (ohne Angabe
-wird interaktiv gefragt), `--scheme {auto,https,http}`, `--port`, `--conn-timeout`,
-`--allow-basic` (Basic-Auth über **unverschlüsseltes HTTP** erlauben – unsicher,
-Passwort im Klartext; nur für sehr alte Geräte, die ausschließlich Basic/HTTP können)
-und `--no-pinning` (Zertifikats-Pinning für diese Aktion abschalten).
+The same actions as in the GUI "Camera Settings" dialog are available as
+subcommands. Each takes **one or more target IPs** and shared connection options:
+`-u/--user` (default `root`), `-p/--password` (prompted interactively if omitted),
+`--scheme {auto,https,http}`, `--port`, `--conn-timeout`, `--allow-basic`
+(allow Basic auth over **unencrypted HTTP** – insecure, password in plain text;
+only for very old devices that only support Basic/HTTP) and `--no-pinning`
+(disable certificate pinning for this action).
 
-**Zertifikats-Pinning (TOFU):** Beim ersten HTTPS-Kontakt wird der SHA‑256‑Finger­abdruck
-des Kamerazertifikats pro Ziel-IP in `known_certs.json` (neben `settings.json`)
-gespeichert und bei jeder weiteren Verbindung verglichen. Weicht er ab, wird die
-Verbindung **abgebrochen, bevor Zugangsdaten gesendet werden** (Schutz vor einem
-untergeschobenen Gerät); zudem erfolgt für eine gepinnte IP kein Rückfall auf
-unverschlüsseltes HTTP (Downgrade-Schutz). Nach einem Firmware-Update erzeugt die
-Kamera oft ein neues Zertifikat – der alte Eintrag wird dann automatisch verworfen.
-Verwaltung: GUI → Einstellungen → „Zertifikate verwalten…", CLI → `pins`.
+**Certificate pinning (TOFU):** On first HTTPS contact, the SHA-256 fingerprint of
+the camera certificate is stored per target IP in `known_certs.json` (next to
+`settings.json`) and compared on every further connection. If it differs, the
+connection is **aborted before credentials are sent** (protection against a
+substituted device); additionally, there is no fallback to unencrypted HTTP for a
+pinned IP (downgrade protection). After a firmware update, the camera often
+generates a new certificate – the old entry is then discarded automatically.
+Management: GUI → Settings → "Manage certificates…", CLI → `pins`.
 
-Bei den passwortsetzenden Befehlen ist `--new-password` **optional**: ohne Angabe
-wird das Passwort aus der Umgebungsvariablen `AXIS_NEW_PASSWORD` gelesen oder
-verdeckt abgefragt – so steht es nicht in der Prozessliste oder der Shell-History.
+For password-setting commands, `--new-password` is **optional**: if omitted, the
+password is read from the `AXIS_NEW_PASSWORD` environment variable or prompted
+hidden – so it does not appear in the process list or shell history.
 
-| Unterbefehl | Zweck | Wichtige Optionen |
+| Subcommand | Purpose | Important options |
 |---|---|---|
-| `set-ip` | feste IP setzen (genau **eine** Kamera-IP; Adresse/Maske/Gateway werden vorab geprüft) | `--new-ip` (Pflicht), `--mask`, `--gateway` |
-| `set-dhcp` | auf DHCP umstellen | – |
-| `set-ipv6` | IPv6 einstellen | `--mode auto\|manual\|off` (Pflicht), `--address` (mit Präfix, nur `manual`), `--router` |
-| `ipv6-show` | aktuelle IPv6-Konfiguration auslesen | – |
-| `set-timezone` | Zeitzone setzen (Time API, IANA) | `--timezone` (z. B. `Europe/Berlin`, Pflicht) |
-| `timezone-show` | aktuelle Zeitzone auslesen | – |
-| `user-add` | Benutzer anlegen | `--name`, `--new-password`, `--role`, `--factory` |
-| `user-passwd` | Benutzer-Passwort ändern | `--name`, `--new-password` |
-| `user-import` | Benutzer aus Textdatei anlegen | `--file` (Name,Passwort[,Rolle]; auch verschlüsseltes AES-ZIP → Passwortabfrage), `--factory` |
-| `onvif-add` | ONVIF-Benutzer anlegen | `--name`, `--new-password`, `--level` |
-| `onvif-passwd` | ONVIF-Passwort ändern | `--name`, `--new-password`, `--level` |
-| `onvif-import` | ONVIF-Benutzer aus Textdatei anlegen | `--file` (Name,Passwort[,Stufe]) |
-| `firmware` | Firmware aufspielen | `--file` (.bin), `--factory-default` |
-| `config` | ADM-Konfiguration anwenden | `--file` (.cfg), `--no-profiles`, `--no-vmd4` |
-| `config-export` | Konfiguration auslesen & als ADM-`.cfg` speichern | `--output`/`-o` (.cfg, Pflicht), `--grep` (Namens-Regex), `--no-profiles`, `--no-vmd4` |
-| `backup` | Geräte-Sicherung (`.json`) einer Kamera speichern | `--output`/`-o` (.json, Pflicht) |
-| `backup-restore` | Geräte-Sicherung (`.json`) auf Kamera(s) einspielen | `--file` (.json, Pflicht), `--import-type merge\|default` |
-| `pins` | gespeicherte Kamera-Zertifikate (TOFU) anzeigen/vergessen (keine Kameraverbindung) | `--forget IP…`, `--forget-all` |
+| `set-ip` | Set static IP (exactly **one** camera IP; address/mask/gateway are validated beforehand) | `--new-ip` (required), `--mask`, `--gateway` |
+| `set-dhcp` | Switch to DHCP | – |
+| `set-ipv6` | Set IPv6 | `--mode auto\|manual\|off` (required), `--address` (with prefix, `manual` only), `--router` |
+| `ipv6-show` | Read current IPv6 configuration | – |
+| `set-timezone` | Set timezone (Time API, IANA) | `--timezone` (e.g. `Europe/Berlin`, required) |
+| `timezone-show` | Read current timezone | – |
+| `user-add` | Create user | `--name`, `--new-password`, `--role`, `--factory` |
+| `user-passwd` | Change user password | `--name`, `--new-password` |
+| `user-import` | Create users from text file | `--file` (name,password[,role]; also encrypted AES-ZIP → password prompt), `--factory` |
+| `onvif-add` | Create ONVIF user | `--name`, `--new-password`, `--level` |
+| `onvif-passwd` | Change ONVIF password | `--name`, `--new-password`, `--level` |
+| `onvif-import` | Create ONVIF users from text file | `--file` (name,password[,level]) |
+| `firmware` | Upload firmware | `--file` (.bin), `--factory-default` |
+| `config` | Apply ADM configuration | `--file` (.cfg), `--no-profiles`, `--no-vmd4` |
+| `config-export` | Read configuration & save as ADM `.cfg` | `--output`/`-o` (.cfg, required), `--grep` (name regex), `--no-profiles`, `--no-vmd4` |
+| `backup` | Save device backup (`.json`) of one camera | `--output`/`-o` (.json, required) |
+| `backup-restore` | Restore device backup (`.json`) onto camera(s) | `--file` (.json, required), `--import-type merge\|default` |
+| `pins` | Show/forget stored camera certificates (TOFU), no camera connection | `--forget IP…`, `--forget-all` |
 
 ```bash
-# IP zweier Kameras (Passwort wird abgefragt)
+# Set IP of two cameras (password will be prompted)
 python3 axis_kamera_discovery_cli.py set-ip 192.168.0.90 --new-ip 192.168.0.50 --gateway 192.168.0.1
 
-# IPv6: feste Adresse setzen bzw. aktuelle Konfiguration auslesen
+# IPv6: set static address or read current configuration
 python3 axis_kamera_discovery_cli.py set-ipv6 192.168.0.90 --mode manual --address 2001:db8::10/64 -p pw
 python3 axis_kamera_discovery_cli.py ipv6-show 192.168.0.90 -p pw
 
-# Zeitzone setzen bzw. aktuelle Zeitzone auslesen (Time API, IANA)
+# Set timezone / read current timezone (Time API, IANA)
 python3 axis_kamera_discovery_cli.py set-timezone 192.168.0.90 --timezone Europe/Berlin -p pw
 python3 axis_kamera_discovery_cli.py timezone-show 192.168.0.90 -p pw
 
-# Erstbenutzer auf werksneuer Kamera (ohne Anmeldung / Standard-Zugangsdaten)
-python3 axis_kamera_discovery_cli.py user-add 192.168.0.90 --name root --new-password 'Geheim123' --factory
+# Initial user on a factory-fresh camera (without login / default credentials)
+python3 axis_kamera_discovery_cli.py user-add 192.168.0.90 --name root --new-password 'Secret123' --factory
 
-# Mehrere Benutzer aus einer Textdatei anlegen (Name,Passwort[,Rolle] je Zeile)
-python3 axis_kamera_discovery_cli.py user-import 192.168.0.50 192.168.0.51 --file benutzer.txt -p pw
-# ONVIF-Benutzer als Stapel (Name,Passwort[,Stufe])
+# Create multiple users from a text file (name,password[,role] per line)
+python3 axis_kamera_discovery_cli.py user-import 192.168.0.50 192.168.0.51 --file users.txt -p pw
+# ONVIF users as batch (name,password[,level])
 python3 axis_kamera_discovery_cli.py onvif-import 192.168.0.50 --file onvif.txt -p pw
 
-# Firmware auf mehrere Kameras gleichen Modells
+# Firmware to multiple cameras of the same model
 ./Axis_Kamera_Discovery-x86_64.AppImage cli firmware 192.168.0.50 192.168.0.51 --file fw.bin -u root -p pw
 
-# ADM-Konfiguration anwenden (inkl. Stream-Profile)
-./Axis_Kamera_Discovery-x86_64.AppImage cli config 192.168.0.50 --file Konfig.cfg -p pw
+# Apply ADM configuration (incl. stream profiles)
+./Axis_Kamera_Discovery-x86_64.AppImage cli config 192.168.0.50 --file Config.cfg -p pw
 
-# Konfiguration einer Kamera auslesen und als .cfg speichern
-./Axis_Kamera_Discovery-x86_64.AppImage cli config-export 192.168.0.50 -o Konfig.cfg -p pw
-# nur Netzwerk-Parameter exportieren (Namens-Regex), ohne Stream-Profile
+# Read a camera's configuration and save it as .cfg
+./Axis_Kamera_Discovery-x86_64.AppImage cli config-export 192.168.0.50 -o Config.cfg -p pw
+# export only network parameters (name regex), without stream profiles
 ./Axis_Kamera_Discovery-x86_64.AppImage cli config-export 192.168.0.50 -o Net.cfg -p pw --grep '^Network\.' --no-profiles
 
-# Geräte-Sicherung anlegen (AXIS OS 11.8+) und wieder einspielen
+# Create device backup (AXIS OS 11.8+) and restore it
 ./Axis_Kamera_Discovery-x86_64.AppImage cli backup 192.168.0.50 -o device_setting_M7104.json -p pw
 ./Axis_Kamera_Discovery-x86_64.AppImage cli backup-restore 192.168.0.50 --file device_setting_M7104.json -p pw
 ```
 
 ---
 
-## Versionsschema
+## Versioning scheme
 
-Format **`JJ.MM.TT`** (zweistelliges Jahr). Erscheinen an einem Tag mehrere
-Releases, wird ein hochzählendes Suffix `b1`, `b2`, … angehängt
-(z. B. `26.06.20`, dann `26.06.20b1`, `26.06.20b2`).
+Format **`YY.MM.DD`** (two-digit year). If several releases appear on one day, an
+incrementing suffix `b1`, `b2`, … is appended (e.g. `26.06.20`, then `26.06.20b1`,
+`26.06.20b2`).
 
-Gepflegt wird die Version über `bump_version.py`:
+The version is managed via `bump_version.py`:
 
 ```bash
-python3 bump_version.py --print     # aktuelle Version anzeigen
-python3 bump_version.py --dry-run   # nächste Version berechnen (nicht schreiben)
-python3 bump_version.py             # nächste Version setzen und in den Code schreiben
+python3 bump_version.py --print     # show current version
+python3 bump_version.py --dry-run   # compute next version (do not write)
+python3 bump_version.py             # set next version and write it into the code
 
-# Beim Build automatisch hochzählen:
+# Automatically increment during the build:
 ./build_appimage.sh --bump
 ```
 
 ---
 
-## Projektstruktur
+## Project structure
 
 ```
 axis_IP_Utility/
-├── axis_kamera_discovery_cli.py        # Discovery-Kernlogik + CLI
-├── axis_kamera_discovery_gui.py        # Tkinter-GUI (nutzt die Kernlogik)
-├── bump_version.py              # Versionsverwaltung (JJ.MM.TT + bN)
-├── build_appimage.sh            # Build (Tcl/Tk 9 + Python 3.14 aus Quellcode)
-├── release.sh                   # Release: Tag + Forgejo-Release + AppImage-Asset
+├── axis_kamera_discovery_cli.py        # Discovery core logic + CLI
+├── axis_kamera_discovery_gui.py        # Tkinter GUI (uses the core logic)
+├── bump_version.py              # Version management (YY.MM.DD + bN)
+├── build_appimage.sh            # Build (Tcl/Tk 9 + Python 3.14 from source)
+├── release.sh                   # Release: tag + Forgejo release + AppImage asset
 ├── appimage/Axis_Kamera_Discovery/
-│   └── Axis_Kamera_Discovery.png        # Icon für das AppImage
-├── THIRD_PARTY_LICENSES.md      # Lizenzen der gebündelten Komponenten
-├── LICENSE                      # GPL-3.0 Lizenztext
-├── README.md                    # Deutsche Dokumentation (diese Datei)
-└── README.en.md                 # Englische Dokumentation
+│   └── Axis_Kamera_Discovery.png        # Icon for the AppImage
+├── THIRD_PARTY_LICENSES.md      # Licenses of the bundled components
+├── LICENSE                      # GPL-3.0 license text
+├── README.md                    # English documentation (this file)
+└── README.de.md                 # German documentation
 ```
 
-> Hinweis: `.tk9build/`, `*.AppImage` und `__pycache__/` sind per `.gitignore`
-> vom Repository ausgeschlossen. Der Build erzeugt `AppRun` und den
-> `.desktop`-Eintrag selbst.
+> Note: `.tk9build/`, `*.AppImage` and `__pycache__/` are excluded from the
+> repository via `.gitignore`. The build creates `AppRun` and the `.desktop`
+> entry itself.
 
 ---
 
 ## Changelog
 
 <details>
-<summary>Alle Versionen ein-/ausklappen</summary>
+<summary>Expand/collapse all versions</summary>
 
-| Version | Änderungen |
+| Version | Changes |
 |---|---|
-| 26.12.30 | **Dokumentation überarbeitet:** README (deutsch + englisch) im modernen GitHub-Stil – Header mit Icon und Badges, Inhaltsverzeichnis, einklappbarer Changelog; Inhalte unverändert |
-| 26.12.29b3 | **Release-Skript:** GitHub-Releases werden nicht mehr automatisch als Prerelease markiert, wenn die Version ein `bN`-Suffix hat – jedes Release ist vollwertig (`release.sh`) |
-| 26.12.29b2 | **Englische README wird mit ausgeliefert:** `README.en.md` liegt jetzt auch im AppImage (`build_appimage.sh`) und in den Windows-Exes (PyInstaller-Spec) neben der deutschen `README.md` |
-| 26.12.29b1 | **Englische README** (`README.en.md`) hinzugefügt – vollständige englische Übersetzung der Dokumentation inkl. Changelog, mit Querverweis in der deutschen README |
-| 26.12.29 | **Rebuild mit aktualisierter Toolchain:** Das AppImage bündelt jetzt tatsächlich die gepinnten Updates **Python 3.14.11**, **Tcl/Tk 9.0.5**, **OpenSSL 3.5.10**, **libffi 3.8.3** sowie **zeroconf 0.154.1** und **wcwidth 0.9.6** (in den Pre-Build-Checks 26.12.03/26.12.10 vorbereitet). Rein unter der Haube, keine Verhaltensänderung am Programm |
-| 26.12.10 | **Abhängigkeiten aktualisiert:** gebündeltes **Python 3.14.10 → 3.14.11**, **Tcl/Tk 9.0.4 → 9.0.5**, **libffi 3.8.2 → 3.8.3** (jeweils Patch-Release derselben Reihe; SHA-256 im Bauskript mitgezogen) und **zeroconf 0.154.0 → 0.154.1**. Rein unter der Haube, keine Verhaltensänderung am Programm |
-| 26.12.03 | **Abhängigkeiten aktualisiert:** gebündeltes **OpenSSL 3.5.9 → 3.5.10** (Sicherheits-/Fehlerbehebungs-Patch derselben LTS-Reihe; SHA-256 im Bauskript gegen openssl.org geprüft) und **wcwidth 0.9.4 → 0.9.6**. Rein unter der Haube, keine Verhaltensänderung am Programm |
-| 26.11.28 | **Abhängigkeit aktualisiert:** gebündeltes **libffi 3.8.1 → 3.8.2** (Fehlerbehebung innerhalb derselben Reihe; SHA-256-Prüfsumme im Bauskript mitgezogen). Rein unter der Haube, keine Verhaltensänderung am Programm |
-| 26.11.23b2 | Das **Hamburger-Symbol (☰)** wird jetzt selbst gezeichnet – drei exakt gleich lange und gleich breite Striche – statt des Schrift-Glyphs, dessen Striche je nach Schriftart ungleich wirkten. Die Strichfarbe folgt dem Hell/Dunkel-Thema |
-| 26.11.23b1 | **Werkzeugleiste: Hamburger-Menü statt Umbruch.** Reicht die Breite nicht für die Aktions-Schaltflächen (Exportieren, Kamera Einstellungen, Einstellungen), werden sie jetzt zu einem **Hamburger-Menü (☰)** am rechten Rand zusammengefasst, statt in eine zweite Zeile zu rutschen. Der rote **Hinweis** wandert wie bisher in die zweite Zeile, wenn der Platz in der ersten nicht reicht. Bei ausreichender Breite bleibt alles wie gewohnt in einer Zeile |
-| 26.11.23 | **Responsive Oberfläche:** Die obere Werkzeugleiste **bricht jetzt automatisch in mehrere Zeilen um**, wenn das Fenster zu schmal wird – vorher überlappten bzw. verschwanden Schaltflächen (z. B. „Exportieren"/„Einstellungen") am rechten Rand. Die Aktions-Schaltflächen bleiben dabei rechtsbündig. Im Dialog **Kamera Einstellungen** dehnen sich die Eingabe- und Pfadfelder mit der Fensterbreite (die „Durchsuchen"-Schaltflächen bleiben stets sichtbar), und bei niedrigen Fenstern ist der gesamte Inhalt über eine **vertikale Bildlaufleiste / das Mausrad** erreichbar; ist das Fenster hoch genug, dehnt sich das Ergebnisfeld wie bisher |
-| 26.11.17b1 | Der Such-Fortschrittsbalken ist jetzt ein **runder, sich drehender Spinner** (Kreis) statt eines Balkens. Rein optisch; die Animation läuft wie zuvor während der Kamerasuche und folgt dem Hell/Dunkel-Thema |
-| 26.11.09 | **Sicherheitshärtung Teil 2 (Audit-Befunde 2b & 6):** (1) **Neues Passwort nicht mehr in der URL** – `user-add`/`user-passwd` senden die `pwdgrp.cgi`-Parameter (inkl. `pwd=`) jetzt im **POST-Body** statt in der Query, damit das Passwort nicht in den Zugriffsprotokollen von Proxys/Kameras landet; ältere Firmware, die nur GET beantwortet (HTTP 405/501), wird erkannt und **einmalig** auf die Query-Variante zurückgefallen (kein zweiter Anmeldeversuch → keine Brute-Force-Sperre). ONVIF war nie betroffen (Passwort im SOAP-Body). (2) **Lieferkette:** Der AppImage-Build **verifiziert jetzt alle Downloads per SHA-256** – die Toolchain-Tarballs (Tcl/Tk, Python, libffi, OpenSSL) gegen fest hinterlegte Prüfsummen (OpenSSL & Python zusätzlich gegen die Upstream-Angaben geprüft), die PyPI-Wheels gegen die in der PyPI-JSON hinterlegte Prüfsumme; letzteres sichert besonders den über ein DNS-Sinkhole umgeleiteten `files.pythonhosted.org`-Bezug ab. Stimmt ein Hash nicht, bricht der Build ab |
-| 26.11.08b1 | **Zertifikats-Pinning (Trust-on-First-Use)** – die offene Runde aus der Sicherheitshärtung (Audit-Befund 3): Beim ersten HTTPS-Kontakt wird der SHA‑256‑Fingerabdruck des Kamerazertifikats pro Ziel-IP gemerkt (`known_certs.json`, Rechte 0600) und bei jeder weiteren Verbindung verglichen. Weicht er ab, wird die Verbindung **abgebrochen, bevor Zugangsdaten gesendet werden** – so lässt sich kein untergeschobenes Gerät mit dem Admin-Passwort füttern. Für eine gepinnte IP gibt es zudem **keinen Rückfall auf unverschlüsseltes HTTP** (Downgrade-Schutz), und nach einem Firmware-Update wird der alte Fingerabdruck automatisch verworfen. Verwaltung: GUI → Einstellungen → „Zertifikate pinnen (TOFU)" + „Zertifikate verwalten…", CLI → Unterbefehl `pins` (`--forget`/`--forget-all`) bzw. `--no-pinning` pro Aktion |
-| 26.11.08 | **Sicherheitshärtung der Kameraverbindung** (aus einem Code-Audit): (1) **Basic-Auth über unverschlüsseltes HTTP wird abgelehnt** – bisher konnte ein Mithörer im LAN durch Verlangen von „Basic" das Admin-Passwort im Klartext abgreifen; Digest über HTTP bleibt erlaubt, für sehr alte Geräte lässt sich Basic/HTTP ausdrücklich freigeben (GUI: Einstellungen → „Basic-Auth über HTTP erlauben", CLI: `--allow-basic`). (2) **Kein HTTP-Rückfall bei passwortsetzenden Aktionen**: ist im Modus „auto" HTTPS nicht erreichbar (z. B. Port 443 blockiert), wird abgebrochen, statt das **neue** Passwort im Klartext über HTTP zu senden (betrifft reguläre **und** ONVIF-Benutzer). (3) CLI-`--new-password` ist jetzt **optional** – sonst `AXIS_NEW_PASSWORD` oder verdeckte Abfrage (nicht mehr in Prozessliste/History). (4) **CSV-Export maskiert Formelzeichen** (`= + - @`) in Gerätenamen (Schutz vor Formel-Injection in Excel/LibreOffice). (5) Geräte-Sicherung (`.json`) und `.cfg`-Export werden mit Rechten **0600** geschrieben. (6) Geräteantworten werden mit **Größenlimit** gelesen (Schutz vor Speicher-DoS). *Offen (eigene Runde):* Zertifikats-Pinning (TOFU). Außerdem gebündelte Wheels aktualisiert: **zeroconf 0.154.0**, **pycryptodomex 3.24.2** (übrige Komponenten unverändert) |
-| 26.10.26 | Gebündelte Komponenten aktualisiert: **CPython 3.14.10** (von 3.14.8 – überspringt 3.14.9; Wartungs-/Sicherheitsreleases, beim AppImage-Build aus dem Quellcode kompiliert) und **wcwidth 0.9.4** (von 0.9.2). Übrige Komponenten unverändert und aktuell: OpenSSL 3.5.9, Tcl/Tk 9.0.4, libffi 3.8.0, zeroconf 0.151.5, ifaddr 0.2.0, prettytable 3.18.0, sv-ttk 2.6.1, pyzipper 0.4.0, pycryptodomex 3.24.1 |
-| 26.10.18 | **Statische Test-Suite** (`tests/`, mit dem System-`python3` ohne Fremdpakete und ohne Build lauffähig: `python3 -m unittest discover -s tests -t .`, ~0,1 s). Sie prüft keine Laufzeit, sondern analysiert Verpackung und Module auf Invarianten, die erfahrungsgemäß auseinanderlaufen: Versionskonsistenz, Lizenz-/Abhängigkeits-Vollständigkeit (jedes gebündelte Wheel dokumentiert, Toolchain-Pins == `THIRD_PARTY_LICENSES.md`, Apache-2.0/LGPL-2.1-Volltexte vorhanden), Build-Skript-Zusagen (Tcl/Tk nicht gestrippt, CA-Bundle, Update-Info, `X-AppImage-Version`, zsync), `release.sh`-Spiegel-Tauglichkeit, **Spiegel-Hygiene** (keine `/home/`-Pfade oder Infrastruktur in versionierten Dateien), de/en-Übersetzungsvollständigkeit und „vapix nur Stdlib". Die Suite läuft jetzt **vor jedem AppImage-Build** (`build_appimage.sh`, vor dem teuren Kompilieren) – eine gebrochene Invariante bricht den Build sofort ab; `--ohne-tests` überspringt sie als Notbremse. Außerdem Wheels aktualisiert: **wcwidth 0.9.2**, **pycryptodomex 3.24.1** (übrige Komponenten unverändert und aktuell: CPython 3.14.8, OpenSSL 3.5.9, Tcl/Tk 9.0.4, libffi 3.8.0, zeroconf 0.151.5) |
-| 26.10.04 | Gebündelte Komponenten aktualisiert: **CPython 3.14.8**, **OpenSSL 3.5.9**, **zeroconf 0.151.5**, **pycryptodomex 3.24.0** (übrige unverändert: Tcl/Tk 9.0.4, libffi 3.8.0, ifaddr 0.2.0, prettytable 3.18.0, wcwidth 0.9.1, sv-ttk 2.6.1, pyzipper 0.4.0). Wartungs-/Sicherheitsreleases, aus Quellcode kompiliert bzw. als aktuelle PyPI-Wheels gezogen |
-| 26.09.22 | **Prüfung der IPv4-Einstellungen vor dem Senden** (GUI-Reiter „IP-Adresse" und CLI `set-ip`): Zieladresse(n), Subnetzmaske und Gateway werden validiert – gültige IPv4 (keine Loopback-/Multicast-/reservierte Adresse), nicht Netz- oder Broadcast-Adresse des Subnetzes, zusammenhängende Maske (/1–/31), Gateway im selben Subnetz und ungleich der Geräteadresse, keine doppelt vergebenen IPs. Bisher gingen Eingaben ungeprüft an `param.cgi`; im Modus „Pro Kamera einzeln" wurden Tippfehler nicht erkannt und eine Start-IP wie `1.300.1.1` wurde stillschweigend zu `2.44.1.1`. CLI `set-ip` lehnt mehrere Kamera-IPs ab (sonst bekämen alle dieselbe Adresse). Außerdem: die mDNS-Suche schließt Zeroconf jetzt auch im Fehlerfall (`try/finally`), toter Code (`on_service_state_change`) entfernt, und schlägt die Update-Prüfung mangels CA-Zertifikatsbundle fehl, nennt die Meldung diese Ursache |
-| 26.09.20 | Benutzer-Import kann jetzt eine **verschlüsselte Datei** einlesen: statt einer Klartext-`.txt`/`.csv` lässt sich ein **passwortgeschütztes AES-256-ZIP** wählen (bequem mit 7-Zip/WinZip bzw. `7z … -mem=AES256` erstellt) – das Archiv-Passwort wird abgefragt (GUI: maskierter Dialog; CLI: `getpass`), der Klartext existiert nur im Arbeitsspeicher. Gilt für Benutzer- **und** ONVIF-Import. Neu gebündelt: `pyzipper` (MIT) + `pycryptodomex` (BSD/Public-Domain, auf AES/SHA/KDF reduziert). *Hinweis:* die Kamera braucht das Passwort zum Anlegen technisch im Klartext – das ZIP verhindert nur die dauerhafte Klartextdatei |
-| 26.09.16b1 | **Kleinere Pakete**: Der „Verschlanken"-Schritt entfernt zusätzlich ungenutzte Teile – Tk-Demos, Python-Build-Konfiguration, `unittest`, `_pyrepl`, `pydoc`, das C-Modul `_decimal` (fällt auf reines Python zurück), die CJK-Codecs (`_codecs_jp/hk/cn/kr/tw/iso2022`) und `_remote_debugging`. Das **AppImage schrumpft um ~7 % (~1,1 MB)** auf ~14 MB, ohne Funktionsverlust (per Smoke-Test geprüft). Die Windows-Spec schließt zusätzlich `unittest`/`pydoc`/`pdb`/`doctest`/`lib2to3`/`ensurepip` aus |
-| 26.09.16 | **Lizenz-Compliance vervollständigt**: Die vollständigen Lizenztexte der **Apache License 2.0** (OpenSSL) und der **GNU LGPL 2.1** (zeroconf) liegen `THIRD_PARTY_LICENSES.md` jetzt vollständig bei – LGPL und Apache verlangen die Beilage des Lizenztextes, nicht nur einen Link. Die Datei (mit `LICENSE`/`README`) wird sowohl mit dem **AppImage** als auch mit den **Windows-`.exe`s** ausgeliefert; die Einleitung deckt jetzt beide Programmpakete ab. Alle gebündelten Lizenzen sind GPL-3-kompatibel (OpenSSL 3.x = Apache 2.0 → keine „OpenSSL-Ausnahme" nötig) |
-| 26.09.10b4 | Neue **Update-Prüfung** (abschaltbar): beim Start – und jederzeit manuell über „Einstellungen → Nach Updates suchen" – wird die neueste **GitHub**-Release-Version abgefragt; ist eine neuere verfügbar, führt ein Klick direkt zur GitHub-Downloadseite. Ein-/ausschaltbar per Häkchen „Beim Start auf Updates prüfen" (gespeichert). Der **Info-Dialog** nennt zudem die **Projektseite** `https://github.com/odomiel/Axis_Kamera_Discovery`. (Das AppImage bündelt dafür jetzt ein CA-Bundle, damit die verifizierte HTTPS-Abfrage an GitHub gelingt.) |
-| 26.09.10b3 | `release.sh` hängt jetzt auch **Windows-`.exe`s aus `dist/`** an das Release (Forgejo *und* GitHub), sofern deren Dateiname zur aktuellen Version passt (`Axis_Kamera_Discovery[_cli]_<ver>.exe`) – so landen GUI- und CLI-Exe automatisch beim Release, jeweils mit SHA-256-Gegenprobe. Ohne passende Exe wird nur das AppImage veröffentlicht |
-| 26.09.10b2 | Windows-CI-Workflow von `.github/workflows/` nach **`.forgejo/workflows/`** verschoben: GitHub lehnt einen Push-Mirror ab, wenn er eine `.github/workflows/`-Datei enthält und das Token keinen `workflow`-Scope hat. Unter `.forgejo/` ignoriert GitHub die Datei (Mirror-Push geht durch, Token bleibt minimal), während Forgejo/Gitea Actions sie weiterhin liest |
-| 26.09.10b1 | `release.sh` kann ein Release optional auch auf **GitHub** anlegen (für einen Push-Mirror – der spiegelt nur Refs, keine Releases/Anhänge): stößt den Mirror-Abgleich an, wartet bis der Tag drüben ist, legt das Release an und lädt das AppImage nach `uploads.github.com` (mit SHA-256-Gegenprobe). Token/Slug kommen aus `$GITHUB_TOKEN`/`$GITHUB_SLUG` bzw. der github.com-Zeile in `~/.git-credentials`; ohne Konfiguration wird der Schritt übersprungen, `--no-github` schaltet ihn aus |
-| 26.09.10 | Aufräumen für eine öffentliche Spiegelung: `release.sh` leitet Ziel-Host, Owner/Repo und Token jetzt zur Laufzeit aus der Git-Remote bzw. `~/.git-credentials` ab (überschreibbar via `FORGEJO_*`-Umgebungsvariablen), statt sie im Skript zu hinterlegen; interne Sitzungsnotiz `SESSION.md` wird nicht mehr versioniert |
-| 26.09.08 | Abhängigkeiten aktualisiert: gebündeltes **zeroconf 0.151.3** und **wcwidth 0.8.3** (Wartungsreleases, werden beim AppImage-Build als aktuelle PyPI-Wheels gezogen). Übrige gebündelte Komponenten unverändert und aktuell (CPython 3.14.7, Tcl/Tk 9.0.4, OpenSSL 3.5.8, libffi 3.8.0) |
-| 26.08.29 | Neuer Unterpunkt **„Kamera manuell hinzufügen…"** am „Suchen"-Button (Split-Button: „Suchen" plus anliegender Pfeil-Teil): fügt eine Kamera über ihre IP-Adresse hinzu (Name/Port/Hostname optional), die die Suche nicht findet – z. B. in einem anderen Subnetz oder bei blockiertem mDNS. Die IP wird als „konfigurierte" Adresse übernommen (so verbindet sich „Kamera Einstellungen"), der Eintrag bleibt auch nach einer erneuten Suche erhalten und wird durch einen späteren mDNS-Fund derselben IP ersetzt. IP-Eingabe wird validiert (IPv4/IPv6), Duplikate werden abgefangen |
-| 26.08.25 | Gebündeltes **OpenSSL auf 3.5.8** aktualisiert (Sicherheits-/Wartungsrelease; wird beim AppImage-Build aus dem Quellcode kompiliert und vom Python-`ssl`-Modul für die HTTPS-Verbindungen zu den Kameras genutzt). Übrige gebündelte Komponenten unverändert und aktuell (CPython 3.14.7, Tcl/Tk 9.0.4, libffi 3.8.0). Zusätzlich: `build_appimage.sh` wertet den dokumentierten Schalter `--bump` jetzt tatsächlich aus (Version vor dem Build hochzählen) |
-| 26.08.10b1 | Neuer Reiter **Zeitzone** im Dialog „Kamera Einstellungen" + CLI-Befehle `set-timezone`/`timezone-show`: Die Zeitzone wird über die **Time API** (`POST time.cgi`, `setTimeZone`, IANA-Name; ab AXIS OS 9.30) gesetzt/ausgelesen — Ersatz für den in **AXIS OS 13 entfernten** `param.cgi`-Parameter `Time.POSIXTimeZone` (Sommerzeit automatisch). Die IANA-Auswahlliste kommt aus `zoneinfo` (mit Fallback) und lässt sich per „Von erster Kamera laden" durch die vom Gerät unterstützten Zonen ersetzen |
-| 26.08.10 | **AXIS-OS-13-Vorbereitung** beim Konfig-Import: In AXIS OS 13 entfernte/obsolete `param.cgi`-Parameter (z. B. `Time.POSIXTimeZone`, alte PTZ-/Streaming-Parameter) ließen bisher den gesamten ADM-`.cfg`-Import scheitern, wenn sie in der Quelldatei standen. Wird der Sammel-Aufruf (`param.cgi?action=update`) abgelehnt, fährt `apply_parameters` jetzt **parameterweise** nach: gültige werden angewendet, abgelehnte übersprungen und im Ergebnis genannt. Ein 401 wird nur dann als Auth-Fehler behandelt, wenn ein Lesezugriff das falsche Passwort bestätigt (sonst = Parameter-Ablehnung, kein Einzel-Login-Sturm). Die übrigen genutzten APIs (`Network.*`, `pwdgrp.cgi`, `firmwaremanagement.cgi`, Geräte-Sicherung/DCA, ONVIF) stehen nicht auf der OS-13-Removal-Liste |
-| 26.08.09b2 | Dialog „Kamera Einstellungen": Die **Reiter-Leiste scrollt jetzt horizontal**, wenn das Fenster zu schmal für alle Reiter ist (Reiter werden nicht mehr abgeschnitten). Es erscheinen bei Bedarf ‹/›-Pfeile, Mausrad scrollt ebenfalls, und der aktive Reiter wird automatisch in den sichtbaren Bereich gescrollt. Das Fenster lässt sich dadurch deutlich schmaler ziehen (Mindestbreite 720 → 480). Technisch: „tabloses" Notebook + eigene, in einem Canvas scrollbare Knopf-Leiste |
-| 26.08.09b1 | Windows-Build repariert: Python 3.14 bringt **Tcl/Tk 9** mit, das nur ein **aktuelles PyInstaller** (≥ 6.11) korrekt bündelt – ein blankes `pip install` ließ eine alte Version stehen, wodurch die fertige `.exe` mit `Tcl data directory … _tcl_data not found` abbrach. `build_windows.ps1` und die CI installieren PyInstaller jetzt mit `--upgrade`; `BUILD_WINDOWS.md` um einen Hinweis ergänzt (nur Windows-Verpackung betroffen, App-Code unverändert) |
-| 26.08.09 | Neuer Reiter **Geräte-Sicherung** im Dialog „Kamera Einstellungen": komplette Geräte-Sicherung (JSON aus AXIS OS „System > Wartung", ab AXIS OS 11.8) über die Device-Configuration-API `/config/rest/$export` bzw. `$import` (PATCH) **anlegen** (erste markierte Kamera) und **einspielen** (alle markierten, Modus *Zusammenführen*/*Zurücksetzen*). Neue CLI-Unterbefehle `backup` und `backup-restore`. Hinweis: Passwörter sind in einer Sicherung nicht enthalten; das Abbild ist gerätespezifisch |
-| 26.08.08 | Gebündeltes **CPython auf 3.14.7** aktualisiert (Sicherheits-/Fehlerkorrekturen der Python-Foundation); übrige Toolchain (Tcl/Tk 9.0.4, OpenSSL 3.5.7, libffi 3.7.1) und Python-Wheels bereits aktuell |
-| 26.07.22 | **Vollständige englische Übersetzung**: Der Dialog „Kamera Einstellungen" (alle Reiter IP/IPv6/Benutzer/ONVIF/Firmware/Konfiguration inkl. aller Hinweise, Bestätigungsdialoge, Fehler- und Ergebnismeldungen) und der Parameter-Auswahldialog folgen jetzt der Sprachwahl im Einstellungsmenü. Der `_apply`-Dispatch nutzt statt des (übersetzten) Reiter-Textes die Widget-ID des Reiters; die Worker-Threads übersetzen über eine gecachte Sprach-Kennung (kein Tk-Zugriff aus dem Thread) |
-| 26.07.19b2 | Neuer Reiter **IPv6-Adresse** im Dialog „Kamera Einstellungen": IPv6 auf *automatisch* (SLAAC/Router-Advertisement), *feste Adresse* (mit Präfix + optionalem Gateway) oder *aus* stellen, plus *aktuelle IPv6-Konfiguration auslesen* (rein lesend, `param.cgi` `Network.IPv6`). Neue CLI-Unterbefehle `set-ipv6` und `ipv6-show` |
-| 26.07.19b1 | Neue Spalte **IPv6 Adresse**: Die mDNS-Suche erkennt jetzt auch IPv6-Adressen (`parsed_addresses`, da zeroconfs `.addresses` aus Kompatibilitätsgründen nur IPv4 liefert) und zeigt sie an; ein-/ausblendbar über „Spalten…", im Export enthalten |
-| 26.07.19 | Fehlerbehebungen aus einer Code-Prüfung: IP-Änderung las Tk-Variablen (Maske/Gateway) aus dem Hintergrund-Thread → jetzt thread-sicher im Haupt-Thread erfasst; Sprachmenü registrierte bei jedem Öffnen einen zusätzlichen Callback (Leck) → einmalig; Text-Export jetzt UTF-8 (Umlaute unter Windows); IPv6-Adressen der mDNS-Antwort werden gefiltert (statt als Zahlensalat angezeigt); doppelte Kamera-Meldungen werden entfernt und fehlende MAC-Angabe abgefangen; VAPIX-`auto`-Schema wiederholt bei einer echten HTTP-Antwort (z. B. 401 falsches Passwort) nicht mehr sinnlos über das andere Schema (halbe Wartezeit) |
-| 26.07.18b1 | AppImage deutlich verkleinert (~58 MB → ~15 MB): statische Bibliotheken (`libpython*.a`, OpenSSL-`.a`), C-Header, man-Pages, ungenutzte Stdlib-Teile (IDLE, ensurepip, pydoc, Tests) und Tcl-DB-Erweiterungen entfernt; alle `.so` gestrippt (außer Tcl/Tk – deren angehängtes zipfs darf nicht abgeschnitten werden) |
-| 26.07.18 | Oberfläche auf das moderne **Sun-Valley-Design** (`sv-ttk`, Windows-11-Look, Hell/Dunkel) umgestellt – aus dem Kamerakonfigurationsmanager übernommen; fällt ohne das Wheel auf das bisherige `clam`-Theme zurück |
-| 26.07.11b3 | AppImage und Windows-Build auf **Python 3.14** umgestellt (vorher 3.13) |
-| 26.07.11b2 | Abhängigkeiten aktualisiert: Tcl/Tk 9.0.4, libffi 3.7.1, zeroconf 0.150.0, prettytable 3.18.0, wcwidth 0.8.2 |
-| 26.07.11b1 | Konfiguration anwenden: eigenes Häkchen „Bewegungserkennung (VMD4) mit übernehmen" (analog zu den Stream-Profilen); CLI `config --no-vmd4` |
-| 26.07.11 | Konfiguration: **Bewegungserkennung (VMD4)** wird beim Auslesen mit exportiert und beim Anwenden mit übernommen (eigene VMD4-Steuer-API, GUI-Schalter + CLI `--no-vmd4`); schreibgeschützte `Properties.*`-Parameter werden beim Anwenden übersprungen (neuere Firmware wies sonst den gesamten Batch ab) |
-| 26.07.10 | Windows: Einstellungen (`settings.json`) werden portabel neben der EXE gespeichert statt in `%APPDATA%` |
-| 26.06.29b1 | Stapel-Import: reguläre Benutzer und ONVIF-Benutzer aus einer Textdatei anlegen (GUI-Buttons + CLI `user-import`/`onvif-import`) |
-| 26.06.29 | Konfiguration einer Kamera auslesen und als ADM-`.cfg` speichern – mit Parameter-Auswahl und Suche (GUI) bzw. CLI `config-export` |
-| 26.06.28b9 | UI: Fensterbreite auf 1250x550 + leere Endlos-Spalte; Bug #11 (Kamera-Suche) behoben |
-| 26.06.28b8 | Refactor: Sprachmenü mit Untermenü für Deutsch/Englisch; SESSION.md aktualisiert |
-| 26.06.28b7 | Fix: Spracheinstellung wird nach Neustart beachtet (Einstellungen/Kamera Einstellungen-Buttons) |
+| 26.12.30b1 | **English is now the default README:** `README.md` is the English documentation, the German one moved to `README.de.md` (bundled as before in AppImage + Windows exes; GitHub shows the English README) |
+| 26.12.30 | **Documentation reworked:** README (German + English) in modern GitHub style – header with icon and badges, table of contents, collapsible changelog; content unchanged |
+| 26.12.29b3 | **Release script:** GitHub releases are no longer automatically marked as prerelease when the version has a `bN` suffix – every release is a full release (`release.sh`) |
+| 26.12.29b2 | **English README now shipped too:** `README.en.md` is now bundled into the AppImage (`build_appimage.sh`) and the Windows exes (PyInstaller spec) next to the German `README.md` |
+| 26.12.29b1 | **English README** (`README.en.md`) added – complete English translation of the documentation incl. changelog, with a cross-link in the German README |
+| 26.12.29 | **Rebuild with updated toolchain:** The AppImage now actually bundles the pinned updates **Python 3.14.11**, **Tcl/Tk 9.0.5**, **OpenSSL 3.5.10**, **libffi 3.8.3** as well as **zeroconf 0.154.1** and **wcwidth 0.9.6** (prepared in the 26.12.03/26.12.10 pre-build checks). Under the hood only, no behavior change |
+| 26.12.10 | **Dependencies updated:** bundled **Python 3.14.10 → 3.14.11**, **Tcl/Tk 9.0.4 → 9.0.5**, **libffi 3.8.2 → 3.8.3** (patch releases within the same series; SHA-256 tracked in the build script) and **zeroconf 0.154.0 → 0.154.1**. Under the hood only, no behavior change |
+| 26.12.03 | **Dependencies updated:** bundled **OpenSSL 3.5.9 → 3.5.10** (security/bugfix patch of the same LTS series; SHA-256 verified against openssl.org in the build script) and **wcwidth 0.9.4 → 0.9.6**. Under the hood only, no behavior change |
+| 26.11.28 | **Dependency updated:** bundled **libffi 3.8.1 → 3.8.2** (bugfix within the same series; SHA-256 checksum tracked in the build script). Under the hood only, no behavior change |
+| 26.11.23b2 | The **hamburger symbol (☰)** is now drawn manually – three exactly equal-length and equal-width strokes – instead of the font glyph whose strokes looked uneven depending on the font. The stroke color follows the light/dark theme |
+| 26.11.23b1 | **Toolbar: hamburger menu instead of wrapping.** If the width is not sufficient for the action buttons (Export, Camera Settings, Settings), they are now grouped into a **hamburger menu (☰)** at the right edge instead of wrapping into a second row. The red **notice** still moves to the second row if there is no room in the first. With sufficient width everything stays in one row as before |
+| 26.11.23 | **Responsive interface:** The top toolbar now **wraps automatically into multiple rows** when the window gets too narrow – previously buttons (e.g. "Export"/"Settings") overlapped or disappeared at the right edge. The action buttons stay right-aligned. In the **Camera Settings** dialog, the input and path fields stretch with the window width (the "Browse" buttons always stay visible), and in low windows all content is reachable via a **vertical scrollbar / mouse wheel**; if the window is tall enough, the result field expands as before |
+| 26.11.17b1 | The search progress bar is now a **round, rotating spinner** (circle) instead of a bar. Purely visual; the animation runs as before during the camera search and follows the light/dark theme |
+| 26.11.09 | **Security hardening part 2 (audit findings 2b & 6):** (1) **New password no longer in the URL** – `user-add`/`user-passwd` now send the `pwdgrp.cgi` parameters (incl. `pwd=`) in the **POST body** instead of the query, so the password does not end up in proxy/camera access logs; older firmware that only answers GET (HTTP 405/501) is detected and **falls back once** to the query variant (no second login attempt → no brute-force lockout). ONVIF was never affected (password in the SOAP body). (2) **Supply chain:** The AppImage build now **verifies all downloads via SHA-256** – the toolchain tarballs (Tcl/Tk, Python, libffi, OpenSSL) against hard-coded checksums (OpenSSL & Python additionally checked against upstream), the PyPI wheels against the checksum in the PyPI JSON; the latter especially secures the `files.pythonhosted.org` reference routed around a DNS sinkhole. If a hash does not match, the build aborts |
+| 26.11.08b1 | **Certificate pinning (trust-on-first-use)** – the open item from the security hardening (audit finding 3): On first HTTPS contact, the SHA-256 fingerprint of the camera certificate is remembered per target IP (`known_certs.json`, permissions 0600) and compared on every further connection. If it differs, the connection is **aborted before credentials are sent** – so a substituted device cannot be fed the admin password. For a pinned IP there is also **no fallback to unencrypted HTTP** (downgrade protection), and after a firmware update the old fingerprint is discarded automatically. Management: GUI → Settings → "Pin certificates (TOFU)" + "Manage certificates…", CLI → `pins` subcommand (`--forget`/`--forget-all`) or `--no-pinning` per action |
+| 26.11.08 | **Security hardening of the camera connection** (from a code audit): (1) **Basic auth over unencrypted HTTP is refused** – previously a LAN eavesdropper could sniff the admin password in plain text by demanding "Basic"; digest over HTTP remains allowed, and for very old devices Basic/HTTP can be explicitly enabled (GUI: Settings → "Allow Basic auth over HTTP", CLI: `--allow-basic`). (2) **No HTTP fallback for password-setting operations**: if in "auto" mode HTTPS is unreachable (e.g. port 443 blocked), it aborts instead of sending the **new** password in plain text over HTTP (affects regular **and** ONVIF users). (3) CLI `--new-password` is now **optional** – otherwise `AXIS_NEW_PASSWORD` or a hidden prompt (no longer in process list/history). (4) **CSV export masks formula characters** (`= + - @`) in device names (protection against formula injection in Excel/LibreOffice). (5) Device backups (`.json`) and `.cfg` exports are written with permissions **0600**. (6) Device responses are read with a **size limit** (protection against memory DoS). *Open (separate round):* certificate pinning (TOFU). Also bundled wheels updated: **zeroconf 0.154.0**, **pycryptodomex 3.24.2** (other components unchanged) |
+| 26.10.26 | Bundled components updated: **CPython 3.14.10** (from 3.14.8 – skips 3.14.9; maintenance/security releases, compiled from source during the AppImage build) and **wcwidth 0.9.4** (from 0.9.2). Other components unchanged and current: OpenSSL 3.5.9, Tcl/Tk 9.0.4, libffi 3.8.0, zeroconf 0.151.5, ifaddr 0.2.0, prettytable 3.18.0, sv-ttk 2.6.1, pyzipper 0.4.0, pycryptodomex 3.24.1 |
+| 26.10.18 | **Static test suite** (`tests/`, runnable with the system `python3` without third-party packages and without a build: `python3 -m unittest discover -s tests -t .`, ~0.1 s). It does not test runtime behavior but parses packaging and modules for invariants that repeatedly drift apart: version consistency, license/dependency completeness (every bundled wheel documented, toolchain pins == `THIRD_PARTY_LICENSES.md`, full Apache-2.0/LGPL-2.1 texts present), build-script promises (Tcl/Tk not stripped, CA bundle, update info, `X-AppImage-Version`, zsync), `release.sh` mirror cleanliness, **mirror hygiene** (no `/home/` paths or infrastructure in tracked files), de/en translation completeness and "vapix stdlib-only". The suite now runs **before every AppImage build** (`build_appimage.sh`, before the expensive compiling) – a broken invariant aborts the build immediately; `--ohne-tests` skips it as an emergency brake. Also wheels updated: **wcwidth 0.9.2**, **pycryptodomex 3.24.1** (other components unchanged and current: CPython 3.14.8, OpenSSL 3.5.9, Tcl/Tk 9.0.4, libffi 3.8.0, zeroconf 0.151.5) |
+| 26.10.04 | Bundled components updated: **CPython 3.14.8**, **OpenSSL 3.5.9**, **zeroconf 0.151.5**, **pycryptodomex 3.24.0** (others unchanged: Tcl/Tk 9.0.4, libffi 3.8.0, ifaddr 0.2.0, prettytable 3.18.0, wcwidth 0.9.1, sv-ttk 2.6.1, pyzipper 0.4.0). Maintenance/security releases, compiled from source or pulled as current PyPI wheels |
+| 26.09.22 | **Validation of the IPv4 settings before sending** (GUI "IP address" tab and CLI `set-ip`): target address(es), subnet mask and gateway are validated – valid IPv4 (no loopback/multicast/reserved address), not the network or broadcast address of the subnet, contiguous mask (/1–/31), gateway in the same subnet and different from the device address, no duplicate IPs. Previously inputs went unchecked to `param.cgi`; in "individually per camera" mode typos were not detected and a start IP like `1.300.1.1` was silently turned into `2.44.1.1`. CLI `set-ip` rejects multiple camera IPs (otherwise all would get the same address). Also: the mDNS search now always closes Zeroconf (`try/finally`), dead code (`on_service_state_change`) removed, and if the update check fails due to a missing CA certificate bundle, the message names that cause |
+| 26.09.20 | User import can now read an **encrypted file**: instead of a plain-text `.txt`/`.csv`, a **password-protected AES-256 ZIP** can be chosen (easily created with 7-Zip/WinZip or `7z … -mem=AES256`) – the archive password is prompted (GUI: masked dialog; CLI: `getpass`), the plain text only exists in memory. Applies to user **and** ONVIF import. Newly bundled: `pyzipper` (MIT) + `pycryptodomex` (BSD/Public-Domain, reduced to AES/SHA/KDF). *Note:* the camera technically needs the password in plain text to create the account – the ZIP only prevents a permanent plain-text file |
+| 26.09.16b1 | **Smaller packages**: The "slimming" step additionally removes unused parts – Tk demos, Python build configuration, `unittest`, `_pyrepl`, `pydoc`, the C module `_decimal` (falls back to pure Python), the CJK codecs (`_codecs_jp/hk/cn/kr/tw/iso2022`) and `_remote_debugging`. The **AppImage shrinks by ~7 % (~1.1 MB)** to ~14 MB without loss of function (verified by smoke test). The Windows spec additionally excludes `unittest`/`pydoc`/`pdb`/`doctest`/`lib2to3`/`ensurepip` |
+| 26.09.16 | **License compliance completed**: The full license texts of the **Apache License 2.0** (OpenSSL) and the **GNU LGPL 2.1** (zeroconf) are now fully included in `THIRD_PARTY_LICENSES.md` – LGPL and Apache require the license text to be included, not just a link. The file (with `LICENSE`/`README`) is shipped with both the **AppImage** and the **Windows `.exe`s**; the introduction now covers both program packages. All bundled licenses are GPL-3-compatible (OpenSSL 3.x = Apache 2.0 → no "OpenSSL exception" needed) |
+| 26.09.10b4 | New **update check** (can be disabled): at startup – and anytime manually via "Settings → Check for updates" – the latest **GitHub** release version is queried; if a newer one is available, one click takes you straight to the GitHub download page. Can be toggled via the "Check for updates at startup" checkbox (saved). The **Info dialog** also names the **project page** `https://github.com/odomiel/Axis_Kamera_Discovery`. (The AppImage now bundles a CA bundle so the verified HTTPS query to GitHub succeeds.) |
+| 26.09.10b3 | `release.sh` now also attaches **Windows `.exe`s from `dist/`** to the release (Forgejo *and* GitHub) if their file name matches the current version (`Axis_Kamera_Discovery[_cli]_<ver>.exe`) – so the GUI and CLI exe land in the release automatically, each with a SHA-256 cross-check. Without a matching exe only the AppImage is published |
+| 26.09.10b2 | Windows CI workflow moved from `.github/workflows/` to **`.forgejo/workflows/`**: GitHub rejects a push mirror if it contains a `.github/workflows/` file and the token has no `workflow` scope. Under `.forgejo/` GitHub ignores the file (mirror push goes through, token stays minimal), while Forgejo/Gitea Actions still read it |
+| 26.09.10b1 | `release.sh` can optionally also create a release on **GitHub** (for a push mirror – it only mirrors refs, not releases/assets): triggers the mirror sync, waits until the tag is there, creates the release and uploads the AppImage to `uploads.github.com` (with SHA-256 cross-check). Token/slug come from `$GITHUB_TOKEN`/`$GITHUB_SLUG` or the github.com line in `~/.git-credentials`; without configuration the step is skipped, `--no-github` disables it |
+| 26.09.10 | Cleanup for a public mirror: `release.sh` now derives target host, owner/repo and token at runtime from the git remote or `~/.git-credentials` (overridable via `FORGEJO_*` environment variables) instead of hard-coding them in the script; internal session note `SESSION.md` is no longer tracked |
+| 26.09.08 | Dependencies updated: bundled **zeroconf 0.151.3** and **wcwidth 0.8.3** (maintenance releases, pulled as current PyPI wheels during the AppImage build). Other bundled components unchanged and current (CPython 3.14.7, Tcl/Tk 9.0.4, OpenSSL 3.5.8, libffi 3.8.0) |
+| 26.08.29 | New sub-item **"Add camera manually…"** on the "Search" button (split button: "Search" plus adjacent arrow part): adds a camera by its IP address (name/port/hostname optional) that the search does not find – e.g. in another subnet or with blocked mDNS. The IP is adopted as the "configured" address (so "Camera Settings" connects), the entry persists after a new search and is replaced by a later mDNS discovery of the same IP. IP input is validated (IPv4/IPv6), duplicates are caught |
+| 26.08.25 | Bundled **OpenSSL updated to 3.5.8** (security/maintenance release; compiled from source during the AppImage build and used by Python's `ssl` module for the HTTPS connections to the cameras). Other bundled components unchanged and current (CPython 3.14.7, Tcl/Tk 9.0.4, libffi 3.8.0). Additionally: `build_appimage.sh` now actually evaluates the documented `--bump` switch (increment version before the build) |
+| 26.08.10b1 | New **Timezone** tab in the "Camera Settings" dialog + CLI commands `set-timezone`/`timezone-show`: The timezone is set/read via the **Time API** (`POST time.cgi`, `setTimeZone`, IANA name; AXIS OS 9.30+) – replacement for the `param.cgi` parameter `Time.POSIXTimeZone` **removed in AXIS OS 13** (daylight saving time automatic). The IANA dropdown comes from `zoneinfo` (with fallback) and can be replaced via "Load from first camera" with the zones supported by the device |
+| 26.08.10 | **AXIS OS 13 preparation** for config import: `param.cgi` parameters removed/obsolete in AXIS OS 13 (e.g. `Time.POSIXTimeZone`, old PTZ/streaming parameters) previously made the whole ADM `.cfg` import fail when present in the source file. If the batch call (`param.cgi?action=update`) is rejected, `apply_parameters` now retries **parameter by parameter**: valid ones are applied, rejected ones skipped and listed in the result. A 401 is only treated as an auth error if a read access confirms the wrong password (otherwise = parameter rejection, no individual login storm). The other APIs used (`Network.*`, `pwdgrp.cgi`, `firmwaremanagement.cgi`, device backup/DCA, ONVIF) are not on the OS-13 removal list |
+| 26.08.09b2 | "Camera Settings" dialog: The **tab bar now scrolls horizontally** when the window is too narrow for all tabs (tabs are no longer cut off). ‹/› arrows appear when needed, the mouse wheel scrolls too, and the active tab is automatically scrolled into view. The window can thus be made much narrower (minimum width 720 → 480). Technically: "tabless" notebook + custom button bar scrollable in a canvas |
+| 26.08.09b1 | Windows build fixed: Python 3.14 ships **Tcl/Tk 9**, which only a **current PyInstaller** (≥ 6.11) bundles correctly – a bare `pip install` left an old version installed, so the finished `.exe` aborted with `Tcl data directory … _tcl_data not found`. `build_windows.ps1` and the CI now install PyInstaller with `--upgrade`; `BUILD_WINDOWS.md` supplemented with a note (only Windows packaging affected, app code unchanged) |
+| 26.08.09 | New **Device backup** tab in the "Camera Settings" dialog: complete device backup (JSON from AXIS OS "System > Maintenance", AXIS OS 11.8+) via the Device Configuration API `/config/rest/$export` or `$import` (PATCH) – **create** (first selected camera) and **restore** (all selected, mode *Merge*/*Reset*). New CLI subcommands `backup` and `backup-restore`. Note: passwords are not included in a backup; the image is device-specific |
+| 26.08.08 | Bundled **CPython updated to 3.14.7** (security/bugfix releases of the Python Foundation); other toolchain (Tcl/Tk 9.0.4, OpenSSL 3.5.7, libffi 3.7.1) and Python wheels already current |
+| 26.07.22 | **Complete English translation**: The "Camera Settings" dialog (all tabs IP/IPv6/Users/ONVIF/Firmware/Configuration incl. all notes, confirmation dialogs, error and result messages) and the parameter selection dialog now follow the language selection in the settings menu. The `_apply` dispatch uses the tab's widget ID instead of the (translated) tab text; the worker threads translate via a cached language code (no Tk access from the thread) |
+| 26.07.19b2 | New **IPv6 address** tab in the "Camera Settings" dialog: set IPv6 to *automatic* (SLAAC/router advertisement), *static address* (with prefix + optional gateway) or *off*, plus *read current IPv6 configuration* (read-only, `param.cgi` `Network.IPv6`). New CLI subcommands `set-ipv6` and `ipv6-show` |
+| 26.07.19b1 | New **IPv6 Address** column: The mDNS search now also detects IPv6 addresses (`parsed_addresses`, because zeroconf's `.addresses` only returns IPv4 for compatibility reasons) and displays them; can be shown/hidden via "Columns…", included in export |
+| 26.07.19 | Bugfixes from a code review: IP change read Tk variables (mask/gateway) from the background thread → now captured thread-safely in the main thread; language menu registered an additional callback on every open (leak) → once only; text export now UTF-8 (umlauts under Windows); IPv6 addresses of the mDNS response are filtered (instead of being shown as a jumble of numbers); duplicate camera messages are removed and a missing MAC is handled; VAPIX `auto` scheme no longer pointlessly retries via the other scheme on a real HTTP response (e.g. 401 wrong password) (half the waiting time) |
+| 26.07.18b1 | AppImage significantly smaller (~58 MB → ~15 MB): static libraries (`libpython*.a`, OpenSSL `.a`), C headers, man pages, unused stdlib parts (IDLE, ensurepip, pydoc, tests) and Tcl DB extensions removed; all `.so` stripped (except Tcl/Tk – their attached zipfs must not be cut off) |
+| 26.07.18 | Interface switched to the modern **Sun-Valley design** (`sv-ttk`, Windows-11 look, light/dark) – adopted from the camera configuration manager; falls back to the previous `clam` theme without the wheel |
+| 26.07.11b3 | AppImage and Windows build switched to **Python 3.14** (previously 3.13) |
+| 26.07.11b2 | Dependencies updated: Tcl/Tk 9.0.4, libffi 3.7.1, zeroconf 0.150.0, prettytable 3.18.0, wcwidth 0.8.2 |
+| 26.07.11b1 | Apply configuration: dedicated checkbox "Also apply motion detection (VMD4)" (analogous to the stream profiles); CLI `config --no-vmd4` |
+| 26.07.11 | Configuration: **motion detection (VMD4)** is exported when reading and applied when importing (dedicated VMD4 control API, GUI switch + CLI `--no-vmd4`); read-only `Properties.*` parameters are skipped when applying (newer firmware otherwise rejected the whole batch) |
+| 26.07.10 | Windows: settings (`settings.json`) are stored portably next to the EXE instead of in `%APPDATA%` |
+| 26.06.29b1 | Batch import: create regular users and ONVIF users from a text file (GUI buttons + CLI `user-import`/`onvif-import`) |
+| 26.06.29 | Read a camera's configuration and save it as ADM `.cfg` – with parameter selection and search (GUI) or CLI `config-export` |
+| 26.06.28b9 | UI: window width to 1250x550 + empty endless column; bug #11 (camera search) fixed |
+| 26.06.28b8 | Refactor: language menu with submenu for German/English; SESSION.md updated |
+| 26.06.28b7 | Fix: language setting is respected after restart (Settings/Camera Settings buttons) |
 | 26.06.28b5 | – |
-| 26.06.28b4 | Sprachauswahl (Deutsch/Englisch) implementiert |
-| 26.06.28b3 | Dokumentation aktualisiert |
-| 26.06.28b2 | Export orientiert sich an eingeblendeten Spalten (nur GUI); Disclaimer-Hinweis in Toolbar |
-| 26.06.28b1 | Disclaimer-Hinweis in Toolbar hinzugefügt |
-| 26.06.28 | Fix: Einstellungen-Dropdown zeigt keine Artefakte mehr an (0,0) |
-| 26.06.21b29 | Windows-.exe vorbereiten (PyInstaller) |
+| 26.06.28b4 | Language selection (German/English) implemented |
+| 26.06.28b3 | Documentation updated |
+| 26.06.28b2 | Export respects visible columns (GUI only); disclaimer notice in toolbar |
+| 26.06.28b1 | Disclaimer notice added to the toolbar |
+| 26.06.28 | Fix: settings dropdown no longer shows artifacts (0,0) |
+| 26.06.21b29 | Prepare Windows .exe (PyInstaller) |
 
 </details>
 
 ---
 
-## Lizenz
+## License
 
-Dieses Programm steht unter der **GNU General Public License v3.0 oder später
-(GPL-3.0-or-later)** – siehe [LICENSE](LICENSE).
+This program is licensed under the **GNU General Public License v3.0 or later
+(GPL-3.0-or-later)** – see [LICENSE](LICENSE).
 
 Copyright (C) 2026 Mirik
 
-Die im AppImage gebündelten Drittanbieter-Komponenten behalten ihre jeweils
-eigenen Lizenzen, dokumentiert in
-[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+The third-party components bundled in the AppImage keep their respective licenses,
+documented in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
-> **Hinweis:** Dieses Programm wurde mit Hilfe von KI (Claude Opus 4.8,
-> Anthropic) entwickelt.
+> **Note:** This program was developed with the help of AI (Claude Opus 4.8,
+> Anthropic).
